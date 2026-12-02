@@ -26,4 +26,5 @@ _Dated entries appended by the `physical-coach` subagent: plan given, how sessio
 - From the streams: about 2 short walk breaks in the first 9 min, then continuous. That's roughly 30 min near-continuous, more than the planned 6 × (3/1) run-walk (~3 km).
 - Read: start-up pain that eases as the run goes on fits the patellofemoral picture. Acceptable under the pain rule if ≤3/10 and the knee is no worse the next morning.
 - Advice: 24-h check (morning stiffness, stairs). Pre-run warm-up: brisk walk plus isometric holds. First 5 min very slow. Cadence nudge toward ~168–170 (metronome). No extra runs this week. Week 2 runs can be 25–30 min continuous (walk breaks allowed) if the 24-h check is clean; repeat week 1 if worse.
-- Open: pain score in km 1, and next-morning response.
+- Km-1 pain: 3–4/10 (right at the limit of the pain rule), easing afterwards. Next-morning response still to come.
+- Cross-training: elliptical stays the main option. Incline walking is a secondary option at a moderate grade (~5–8%), with no downhill, tested against the pain rule.

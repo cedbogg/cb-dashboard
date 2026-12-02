@@ -33,3 +33,9 @@ _Dated entries appended by the `physical-coach` subagent: plan given, how sessio
 - Athlete reports they can't fully bend the left knee.
 - Added to Home A/B: single-leg balance (A) and lateral step-down (B), plus a 4-rung quad ladder gated by stairs pain, flexion and left/right strength symmetry.
 - Proposed tracking: weekly knee check, monthly left-vs-right test, units for holds/reps. Awaiting the athlete's go-ahead.
+
+## 2026-12-02 (evening): Tracking built and programme tidied
+- Flexion loss is only the last ~10°, present since April. Deep squats are fine, so the goblet squat goes back to full pain-free depth.
+- Spanish squats removed everywhere (athlete's call). Gym B gets an eccentric step-down and a single-leg leg press; Gym A gets single-leg balance in prep.
+- Dashboard Progress → Knee: weekly check (bend gap cm, stairs 0–10, km-1 0–10, swelling) and monthly left-vs-right test (single-leg wall sit s, single-leg leg press reps, eyes-closed balance s) shown as left % of right against 80/90/95% gates. Stored in strength_log_history under k-* and t-* keys. Holds now log seconds.
+- First knee check: Mon 7 Dec. First left-vs-right test: Mon 7 Dec (baseline).

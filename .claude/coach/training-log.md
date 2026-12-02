@@ -20,3 +20,10 @@ _Dated entries appended by the `physical-coach` subagent: plan given, how sessio
 - Dashboard (`index.html`) updated. LDN_WEEKS B4, B5, B6 and P1 (30 Nov – 27 Dec) become 1 → 2 → 3 → 4 runs: run-walk building to 30–50 min continuous easy, about 3 / 9 / 15 / 22 km. The rest is elliptical (Z2) plus knee-version strength.
 - Lactate test #2 (18 Dec) on hold. Review on 27 Dec to decide the London block (recommendation: Pfitz 12/55 from 1 Feb). P2 onwards are still at the old volumes; revisit at the review.
 - Home A/B knee version: squat jump → Spanish squat iso; BSS → side-lying hip abduction + band TKE; split squat jump → wall sit; knee-high step-up → ~20 cm step-up with slow lowering; front lunge → banded lateral walk; goblet box squat to a higher box.
+
+## 2026-12-02: Week 1 run (Wed)
+- Strava "Recovery run": 4.00 km in 30:16 (7:34/km). Avg HR 133, max 146. Cadence 163 spm (160 in km 1, then ~164–166). Athlete note: "Knee pain in 1st km", then better.
+- From the streams: about 2 short walk breaks in the first 9 min, then continuous. That's roughly 30 min near-continuous, more than the planned 6 × (3/1) run-walk (~3 km).
+- Read: start-up pain that eases as the run goes on fits the patellofemoral picture. Acceptable under the pain rule if ≤3/10 and the knee is no worse the next morning.
+- Advice: 24-h check (morning stiffness, stairs). Pre-run warm-up: brisk walk plus isometric holds. First 5 min very slow. Cadence nudge toward ~168–170 (metronome). No extra runs this week. Week 2 runs can be 25–30 min continuous (walk breaks allowed) if the 24-h check is clean; repeat week 1 if worse.
+- Open: pain score in km 1, and next-morning response.

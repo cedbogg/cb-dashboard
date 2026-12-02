@@ -20,3 +20,22 @@ _Dated entries appended by the `physical-coach` subagent: plan given, how sessio
 - Dashboard (`index.html`) updated. LDN_WEEKS B4, B5, B6 and P1 (30 Nov – 27 Dec) become 1 → 2 → 3 → 4 runs: run-walk building to 30–50 min continuous easy, about 3 / 9 / 15 / 22 km. The rest is elliptical (Z2) plus knee-version strength.
 - Lactate test #2 (18 Dec) on hold. Review on 27 Dec to decide the London block (recommendation: Pfitz 12/55 from 1 Feb). P2 onwards are still at the old volumes; revisit at the review.
 - Home A/B knee version: squat jump → Spanish squat iso; BSS → side-lying hip abduction + band TKE; split squat jump → wall sit; knee-high step-up → ~20 cm step-up with slow lowering; front lunge → banded lateral walk; goblet box squat to a higher box.
+
+## 2026-12-02: Week 1 run (Wed)
+- Strava "Recovery run": 4.00 km in 30:16 (7:34/km). Avg HR 133, max 146. Cadence 163 spm (160 in km 1, then ~164–166). Athlete note: "Knee pain in 1st km", then better.
+- From the streams: about 2 short walk breaks in the first 9 min, then continuous. That's roughly 30 min near-continuous, more than the planned 6 × (3/1) run-walk (~3 km).
+- Read: start-up pain that eases as the run goes on fits the patellofemoral picture. Acceptable under the pain rule if ≤3/10 and the knee is no worse the next morning.
+- Advice: 24-h check (morning stiffness, stairs). Pre-run warm-up: brisk walk plus isometric holds. First 5 min very slow. Cadence nudge toward ~168–170 (metronome). No extra runs this week. Week 2 runs can be 25–30 min continuous (walk breaks allowed) if the 24-h check is clean; repeat week 1 if worse.
+- Km-1 pain: 3–4/10 (right at the limit of the pain rule), easing afterwards. Next-morning response still to come.
+- Cross-training: elliptical stays the main option. Incline walking is a secondary option at a moderate grade (~5–8%), with no downhill, tested against the pain rule.
+
+## 2026-12-02 (later): Flexion loss and programme additions
+- Athlete reports they can't fully bend the left knee.
+- Added to Home A/B: single-leg balance (A) and lateral step-down (B), plus a 4-rung quad ladder gated by stairs pain, flexion and left/right strength symmetry.
+- Proposed tracking: weekly knee check, monthly left-vs-right test, units for holds/reps. Awaiting the athlete's go-ahead.
+
+## 2026-12-02 (evening): Tracking built and programme tidied
+- Flexion loss is only the last ~10°, present since April. Deep squats are fine, so the goblet squat goes back to full pain-free depth.
+- Spanish squats removed everywhere (athlete's call). Gym B gets an eccentric step-down and a single-leg leg press; Gym A gets single-leg balance in prep.
+- Dashboard Progress → Knee: weekly check (bend gap cm, stairs 0–10, km-1 0–10, swelling) and monthly left-vs-right test (single-leg wall sit s, single-leg leg press reps, eyes-closed balance s) shown as left % of right against 80/90/95% gates. Stored in strength_log_history under k-* and t-* keys. Holds now log seconds.
+- First knee check: Mon 7 Dec. First left-vs-right test: Mon 7 Dec (baseline).

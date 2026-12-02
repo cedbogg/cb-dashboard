@@ -880,6 +880,12 @@
 
     <div id="fit-progress" style="display:none">
       <div class="subd" style="margin-bottom:14px">Running from Strava · every weight you save, over time · hover or tap a chart for the detail · tap a lift to see its log or add a past entry</div>
+      <div class="sec-ey">Knee · weekly check (Monday morning, ~1 min)</div>
+      <div class="pgrid" id="progKnee"><div class="s">Loading…</div></div>
+      <details class="panel" style="margin-bottom:18px"><summary style="cursor:pointer;font-size:.8rem">Log this week’s knee check</summary><div id="kneeForm"></div></details>
+      <div class="sec-ey">Knee · left vs right (first Monday of the month)</div>
+      <div class="pgrid" id="progSym"><div class="s">Loading…</div></div>
+      <details class="panel" style="margin-bottom:18px"><summary style="cursor:pointer;font-size:.8rem">Log this month’s left-vs-right test</summary><div id="symForm"></div></details>
       <div class="sec-ey">Running · from Strava</div>
       <div id="progRun"><div class="s">Loading…</div></div>
       <div class="sec-ey">Main lifts</div>
@@ -1988,8 +1994,9 @@ const STR_A=[
   ['Banded clamshell','×12/side','','clamshell with band','Glute-med switch-on — stops the knee caving in.'],
   ['Banded side-step (monster walk)','×10/way','','banded lateral monster walk','Fires the glutes laterally before the working sets.'],
   ['Glute bridge — ball squeeze / single-leg','×12','','glute bridge ball squeeze','Final glute wake-up before loading.'],
+  ['Single-leg balance','2×30s/leg','','single leg balance knee proprioception','Barefoot, soft knee. Eyes closed or on a cushion; left first.'],
   ['Knee priority'],
-  ['Wall sit (isometric)','4×30–45s','Knee','wall sit exercise','P1 ~60–80°. P2 DB on lap. P3 band-resisted Spanish-squat holds.','a-wallsit'],
+  ['Wall sit (isometric)','4×30–45s','Knee','wall sit exercise','P1 ~60–80°. P2 DB on lap. P3 single-leg holds (the monthly left-vs-right test).','a-wallsit'],
   ['Goblet squat → box','3×10 → 4×6','Knee','goblet box squat tempo','Sit to a box at pain-free depth, 3-sec lower, upright torso.','a-goblet'],
   ['Leg extension — inner range','3×12','Knee','terminal knee extension leg extension','Last ~30° only early; P3 full pain-free range, heavier.','a-legext'],
   ['Strength'],
@@ -2014,9 +2021,10 @@ const STR_B=[
   ['Glute bridge — ball squeeze / single-leg','×12','','glute bridge ball squeeze','Final glute wake-up.'],
   ['Deadlift + posterior chain'],
   ['Deadlift','4×5–6','Hinge','conventional deadlift form','Neutral spine, braced, drive through the floor. Progress per the back governor — no lumbar flexion.','b-deadlift'],
-  ['Spanish squat hold → eccentric step-down','3×30s → 3×8','Knee','spanish squat eccentric step down','P1–2 band-resisted iso hold. P3 3-sec eccentric step-downs — impact prep.'],
+  ['Eccentric step-down','3×8/leg','Knee','eccentric lateral step down knee','Side-on on a 10–15 cm step, lower the free heel in 3 sec, knee over the 2nd toe, no hip drop. Raise the step as control improves — impact prep.','b-stepdown','',['Bodyweight → hold a DB',2]],
   ['Single-leg (knee + glute)'],
   ['Split squat → Bulgarian (phased)','2×8 → 3×8/side','Glute','bulgarian split squat form','P1 shallow BW; P2 full range, light DBs; P3 rear foot elevated, loaded.','b-bss'],
+  ['Single-leg leg press','3×10/leg','Knee','single leg leg press form','One leg at a time, same weight both legs, left first. Full pain-free depth; stop short of forcing the last few degrees of bend. Left should match the right’s reps.','b-sllp','',['Start light: about 40% of your two-leg press',5]],
   ['Step-up (controlled)','3×8/side','Knee','dumbbell step up exercise','Low box, drive through the heel, no push-off from the trailing leg.','b-stepup'],
   ['Single-leg RDL','3×8/side','Knee','single leg romanian deadlift','Hamstring + balance + proprioception. Light, slow, controlled.','b-slrdl'],
   ['Pull'],
@@ -2039,14 +2047,14 @@ const HOME_A=[
   ['Cat–camel','×10 slow','','cat camel exercise spine','Pain-free spine motion.','','V-zycfsFjq0'],
   ['Half-kneeling hip-flexor stretch','2×30s/side','','half kneeling hip flexor stretch','Pelvis tucked — feel it in the hip front, not the low back.','','Bfb-9dIWEr4'],
   ['Clamshell','×15/side','','side lying clamshell','Glute-med switch-on. Bodyweight — slow, pause at the top.','','xfQ4dx6QAdw'],
-  ['Power + knee (~8 min) · do it fresh'],
+  ['Power (~5 min) · do it fresh'],
   ['Kettlebell swing','3×10','Hinge','kettlebell swing two hand form','Two hands, crisp, full hip snap. The bell is the load — one you can swing cleanly for 10.','h-swing','bDCeXbMJVNs',['16 kg KB — your home bell',4]],
-  ['Spanish squat (isometric)','5×45s','Knee','spanish squat isometric patellar','Strap or band round a post behind the knees, sit back to ~60° with shins vertical. Knee-pain phase: isometrics usually calm front-of-knee pain within the session. Pain ≤3/10.','h-spanish','',['Bodyweight — hold the time',0]],
   ['Strength · stop 3 reps short (3 RIR)'],
   ['Chin-up','4×5–8','Pull','chin up form','On the tower. Log the weight you add — 0 = bodyweight. Once all 4 sets reach 8, hold a DB between the feet.','h-chin','qV7vOUcUfD4',['Bodyweight (log 0)',2.5]],
-  ['Goblet squat → box','3×6–8','Knee','goblet box squat tempo','Knee phase: use a HIGHER box (~60° knee bend) and drop to the 16 kg bell if needed; 3-sec lower. Go deeper only once stairs are pain-free. The home version of the front squat — the slow lower is what makes a light bell count.','h-goblet','MWHIs0zxkCU',['24 kg — your gym goblet best (a DB held on end if the KB is 16)',4]],
+  ['Goblet squat → box','3×6–8','Knee','goblet box squat tempo','Heaviest KB, 3-sec lower, full pain-free depth (deep is fine). Don’t force the last ~10° of knee bend under load. The home version of the front squat — the slow lower is what makes a light bell count.','h-goblet','MWHIs0zxkCU',['24 kg — your gym goblet best (a DB held on end if the KB is 16)',4]],
   ['Side-lying hip abduction','3×15/side','Glute','side lying hip abduction glute medius','Replaces the Bulgarian split squat while the knee settles. Top leg slightly behind, toes forward, slow 3-sec lowering. Hip control takes load off the front of the knee.','h-hipabd','',['Bodyweight — add an ankle weight later',0]],
   ['Terminal knee extension (band)','3×15/leg','Knee','terminal knee extension band','Band behind the knee, anchored in front. Straighten fully and squeeze the quad for 2 sec. Pain-free quad work for the front of the knee.','h-tke','',['Light band',0]],
+  ['Single-leg balance','3×30s/leg','Knee','single leg balance knee proprioception','Barefoot, soft knee (~20°), hips level. Progress: eyes closed → on a cushion → reach the free foot forward/side/back. Left first; match the right. Log your best eyes-closed hold on the left.','h-balance','',['Bodyweight — log seconds',0]],
   ['DB Romanian deadlift','3×6–8','Hinge','dumbbell romanian deadlift form','Replaces trap-bar deadlift and good morning. Soft knees, push the hips back, hamstrings hold tension at length.','h-rdl','hQgFixeXdZo',['22–24 kg per hand — from your 80 kg deadlift',2]],
   ['Calves, core + carry (~13 min)'],
   ['Seated calf raise','3×12–15','Knee','seated bent knee calf raise soleus','Knee bent, KB or DB on the knees, 3-sec lowering. The soleus takes more load per stride than any other muscle in your leg.','h-calfbent','71lLP3aglGQ',['16 kg on the knees',4]],
@@ -2069,6 +2077,7 @@ const HOME_B=[
   ['Feet-elevated push-up','3×8–12','Push','feet elevated push up','Superset with the row. Hands on the tower’s push-up handles, feet on a chair. Replaces the incline press — same upper chest.','h-pushup','xoX1nSewXgA',['Bodyweight — raise the feet to progress',0]],
   ['Single-arm DB row','3×8–10/side','Pull','single arm dumbbell row form','Superset with the push-ups. Hand and knee on a chair. Replaces the barbell row.','h-row','OG5S3x7T8QQ',['22–24 kg',2]],
   ['Low step-up (slow lowering)','3×8/leg','Knee','low step up eccentric knee','Knee phase: a ~20 cm step, not knee-high. Step up, then take 3 sec to lower. Knee tracks over the 2nd toe. Back to knee-high once stairs are pain-free.','h-lowstep','',['8–10 kg per hand',2]],
+  ['Lateral step-down (slow)','3×8/leg','Knee','lateral step down knee control','Stand side-on on a 10–15 cm step, lower the free heel to tap the floor in 3 sec. Knee stays over the 2nd toe, no hip drop. Control first; raise the step only when the left looks like the right.','','',['Bodyweight',0]],
   ['Banded lateral walk','3×12 steps/side','Glute','banded lateral walk','Replaces the front lunge while the knee settles. Mini band above the knees, quarter squat, slow steps. Glute med keeps the knee from collapsing inward.','','',['Mini band',0]],
   ['DB bicep curl (optional)','2×12–15','Pull','dumbbell bicep curl form','First to go if time is short. Yes, really — you’ve earned it.','h-curl','nBzLCE-dcRQ',['10–12 kg per hand',2]],
   ['Calves + core (~10 min) · never skip the calves'],
@@ -2081,7 +2090,7 @@ function _strRows(list){
     if(r.length===1) return `<div style="font-family:var(--mono);font-size:.6rem;font-weight:600;letter-spacing:1.5px;text-transform:uppercase;color:var(--accent);padding:12px 0 4px">${esc(r[0])}</div>`;
     const [n,p,tag,q,note,k,vid,reco]=r;
     const chip = tag?`<span style="font-size:.55rem;font-weight:700;letter-spacing:.5px;text-transform:uppercase;color:#fff;background:${_TAGC[tag]||'var(--muted)'};padding:2px 6px;border-radius:4px">${tag}</span>`:'';
-    const input = k?`<span style="display:inline-flex;align-items:center;gap:5px;margin-left:auto"><input class="strwt" data-key="${k}" type="number" inputmode="decimal" step="0.5" min="0" placeholder="kg" onchange="saveStrength(this.dataset.key,this.value,this)" style="width:64px;background:var(--ink);border:1px solid var(--line);border-radius:6px;padding:4px 7px;color:var(--text);font-family:var(--body);font-size:.8rem"><span style="font-size:.6rem;color:var(--faint)">kg</span><span class="strstamp" style="font-size:.58rem;color:var(--ok)"></span></span>`:'';
+    const input = k?`<span style="display:inline-flex;align-items:center;gap:5px;margin-left:auto"><input class="strwt" data-key="${k}" type="number" inputmode="decimal" step="0.5" min="0" placeholder="${_unit(k)}" onchange="saveStrength(this.dataset.key,this.value,this)" style="width:64px;background:var(--ink);border:1px solid var(--line);border-radius:6px;padding:4px 7px;color:var(--text);font-family:var(--body);font-size:.8rem"><span style="font-size:.6rem;color:var(--faint)">${_unit(k)}</span><span class="strstamp" style="font-size:.58rem;color:var(--ok)"></span></span>`:'';
     const btn='font-size:.6rem;color:var(--muted);border:1px solid var(--line);border-radius:5px;padding:2px 7px;text-decoration:none;background:none;cursor:pointer;font-family:inherit';
     const form = vid
       ? `<button type="button" onclick="strVid(this,'${vid}')" style="${btn}">▶ form</button><a href="https://www.youtube.com/watch?v=${vid}" target="_blank" rel="noopener" style="${btn}">YouTube ↗</a>`
@@ -2099,7 +2108,7 @@ function _strRows(list){
 function _recoText(start,step,logged){
   const w=parseFloat(logged);
   if(!isNaN(w) && step>0) return `Next: ${+(w+step).toFixed(1)} kg — once every set hits the top of the range`;
-  if(!isNaN(w)) return `Bodyweight move — progress by reps, not load`;
+  if(!isNaN(w)) return `Bodyweight move — progress by reps or time, not load`;
   return `Start: ${esc(start)}`;
 }
 function _strRecoSync(inp){
@@ -2124,7 +2133,8 @@ function renderStrength(){
   const _box=(c,bg,html)=>`<div style="padding:8px 10px;margin-top:6px;background:${bg};border-left:3px solid ${c};border-radius:0 8px 8px 0;font-size:.75rem">${html}</div>`;
   const homeGov=
     _box('var(--ok)','rgba(63,182,139,.08)','<b>One heavy set, then stop short.</b> The main lift builds to ONE heavy set at RPE 7–8 — log the peak. Everything else is 3 sets stopping 3 reps short of failure. Low fatigue is the point: the legs have to turn up fresh to the next run.')+
-    _box('var(--warn)','rgba(224,162,60,.08)','<b>Knee phase (from 30 Nov 2026): no jumps, no deep knee bends.</b> Inside and front of the left knee are irritated (stairs, starting a run, after sitting). The jumps, Bulgarian split squat, front lunge and knee-high step-up have been swapped for isometrics (Spanish squat, wall sit), hip work and a low step-up. Pain ≤3/10, settled in 24h. Bring the old moves back one at a time once stairs and running are pain-free. Locking, catching, giving way or swelling means stop and see the physio.')+
+    _box('var(--warn)','rgba(224,162,60,.08)','<b>Knee phase (from 30 Nov 2026): no jumps.</b> Inside and front of the left knee are irritated (stairs, starting a run, after sitting), and the last ~10° of bend has been missing since April. Squat depth is fine where pain-free; never force that last bit of bend under load. The jumps, Bulgarian split squat, front lunge and knee-high step-up have been swapped for a wall sit, hip work, balance, a low step-up and a step-down. Pain ≤3/10, settled in 24h. Bring the old moves back one at a time once stairs and running are pain-free. Locking, catching, giving way or swelling means stop and see the physio.')+
+    _box('var(--ok)','rgba(63,182,139,.08)','<b>Quad ladder: move up one rung only when the gate is met.</b> <b>1 · Now:</b> wall sit holds, band TKE, goblet squat, low step-up, step-down, single-leg leg press (gym). <b>2 · Stairs ≤2/10:</b> higher step-down, heavier single-leg press and goblet squat. <b>3 · Stairs pain-free and left ≥80% of right:</b> Bulgarian split squat, front lunge and knee-high step-up come back. <b>4 · Left ≥90% of right and running pain-free:</b> jumps and hops come back. Any rung that flares the knee for over 24h means step back one.')+
     _box('#4a90d9','rgba(74,144,217,.10)','<b>Calves are the one thing never cut.</b> The soleus is the failure point in the last 5 km. Seated calf raises want ~4×/week, so add them on off days too.')+
     _box('var(--warn)','rgba(224,162,60,.08)','<b>Back rules unchanged.</b> Neutral spine on every hinge — swing and RDL — and no loaded lumbar flexion.')+
     _box('#7a5fc0','rgba(122,95,192,.10)','<b>Swaps and gaps.</b> The goblet squat stands in for the front squat, push-ups and floor press for the bench and incline press, the DB row for the barbell row, the RDL for the trap-bar deadlift and good morning. Face pulls are out — they need a cable or a band. Ash Allen’s moves are here at strength dosing, not his 6–8 sets of 10 against a vest.')+
@@ -2238,14 +2248,19 @@ function renderMobility(){
 // One stat tile per lift (latest + change + trend line); a single series each, so
 // no legend — the tile names it. The line starts once a lift has two dated saves.
 const _LIFT_LISTS=()=>[HOME_A,HOME_B,STR_A,STR_B];
+// Unit per log key (default kg). Holds log seconds; the knee check logs cm and 0–10 scores.
+const _UNIT={'h-wallsit':'s','h-balance':'s','k-flex':'cm','k-stairs':'/10','k-run1':'/10','k-swell':''};
+const _unit=k=>k in _UNIT? _UNIT[k] : 'kg';
+const _fmt=(k,w)=> k==='k-swell'? (w?'Yes':'No') : (+(+w).toFixed(1))+(_unit(k)? (_unit(k).startsWith('/')?'':' ')+_unit(k) : '');
 const _OLD_LIFTS={'h-split':'Split squat (old home)','h-pull':'Pull-ups, assisted (old home)'};
-function _liftName(k){ for(const L of _LIFT_LISTS()){ const r=L.find(x=>x[5]===k); if(r) return r[0]; } return _OLD_LIFTS[k]||k; }
+function _liftName(k){ for(const L of _LIFT_LISTS()){ const r=L.find(x=>x[5]===k); if(r) return r[0]; } const m=KNEE_CHECK.find(x=>x.k===k); return m? m.name : _OLD_LIFTS[k]||k; }
 function _liftOrder(k){ let i=0; for(const L of _LIFT_LISTS()) for(const r of L){ if(r[5]===k) return i; i++; } return 1e4; }
 const _pDate=d=>new Date(d+'T00:00:00').toLocaleDateString('en-GB',{day:'numeric',month:'short'});
 const _kg=w=>(+w.toFixed(1))+' kg';
 async function loadProgress(){
   const home=document.getElementById('progHome'), gym=document.getElementById('progGym');
   const msg=t=>`<div class="s">${t}</div>`;
+  kneeForms();
   let sb; try{ sb=await getClient(); }catch(e){ home.innerHTML=gym.innerHTML=msg('Progress needs the live database.'); return; }
   _progSb=sb;
   const {data,error}=await sb.from('strength_log_history').select('exercise_key,weight,logged_on').order('logged_on',{ascending:true});
@@ -2256,15 +2271,89 @@ async function loadProgress(){
   const fill=(el,ks)=>{ el.innerHTML=ks.length? ks.map(k=>_progTile(k,by[k]||[])).join('') : msg('Nothing logged here yet — lifts appear from your first save.'); };
   fill(document.getElementById('progMain'), _MAIN_LIFTS);
   fill(home, keys.filter(k=>k.startsWith('h-')));
-  fill(gym, keys.filter(k=>!k.startsWith('h-') && !_MAIN_LIFTS.includes(k)));
+  fill(gym, keys.filter(k=>!/^(h|k|t)-/.test(k) && !_MAIN_LIFTS.includes(k)));
+  renderKnee(by);
   loadRunProgress(sb);
+}
+// ---- Fitness · Progress · Knee — weekly check + monthly left-vs-right test.
+// Stored in strength_log_history like any lift (one value per key per day), so
+// no extra table: k-* keys for the weekly check, t-<test>-L / -R for the test.
+const KNEE_CHECK=[
+  {k:'k-flex',name:'Bend gap · heel to buttock',hint:'Lie on your front, pull the left heel toward your bum (strap if needed), measure the gap. Smaller = more bend.',gate:'gap shrinking = the last 10° coming back'},
+  {k:'k-stairs',name:'Stairs pain',hint:'0–10, going down a flight at normal speed.',gate:'≤2 unlocks quad rung 2 · 0 unlocks rung 3'},
+  {k:'k-run1',name:'Km-1 pain, last run',hint:'0–10 in the first km of your most recent run.',gate:'≤3 = keep progressing'},
+  {k:'k-swell',name:'Swelling',hint:'Any puffiness or warmth this week?',gate:'any yes = hold the plan, see the physio if it repeats'}];
+const SYM_TESTS=[
+  {t:'swsit',name:'Single-leg wall sit',u:'s',how:'Back to the wall, ~60° knee, other foot off the floor. Hold to failure or 2 min.'},
+  {t:'lp',name:'Single-leg leg press',u:'reps',how:'Gym. Same weight both legs (~60% of the right’s 10-rep load); reps to 2 in reserve.'},
+  {t:'bal',name:'Balance, eyes closed',u:'s',how:'Barefoot, soft knee. Time until the free foot touches down; best of 3.'}];
+const _kIn=(id,ph,step='0.5')=>`<input id="${id}" type="number" inputmode="decimal" step="${step}" min="0" placeholder="${ph}" style="width:64px;background:var(--ink);border:1px solid var(--line);border-radius:6px;padding:4px 7px;color:var(--text);font-size:.8rem">`;
+function kneeForms(){
+  const today=new Date().toISOString().slice(0,10);
+  const dt=id=>`<input id="${id}" type="date" value="${today}" max="${today}" style="background:var(--ink);border:1px solid var(--line);border-radius:6px;padding:4px 7px;color:var(--text);font-size:.8rem">`;
+  const row=(label,ctl,hint)=>`<div style="display:flex;align-items:center;gap:10px;padding:7px 0;border-bottom:1px solid var(--line)"><div style="flex:1"><div style="font-size:.8rem">${label}</div><div style="font-size:.66rem;color:var(--muted)">${hint}</div></div>${ctl}</div>`;
+  const kf=document.getElementById('kneeForm');
+  if(kf) kf.innerHTML=row('Date',dt('kc-date'),'Monday morning, before training.')+
+    KNEE_CHECK.map(m=>row(m.name, m.k==='k-swell'? `<label style="font-size:.75rem"><input id="kc-${m.k}" type="checkbox"> yes</label>` : _kIn('kc-'+m.k, m.k==='k-flex'?'cm':'0–10', m.k==='k-flex'?'0.5':'1'), m.hint)).join('')+
+    `<div style="display:flex;gap:10px;align-items:center;margin-top:10px"><button type="button" class="subtab sm on" onclick="saveKneeCheck(this)">Save knee check</button><span id="kc-msg" style="font-size:.7rem;color:var(--muted)"></span></div>`;
+  const sf=document.getElementById('symForm');
+  if(sf) sf.innerHTML=row('Date',dt('sy-date'),'First Monday of the month. Left first, then right.')+
+    SYM_TESTS.map(x=>row(x.name, `<span style="display:inline-flex;gap:6px;align-items:center;font-size:.65rem;color:var(--faint)">L ${_kIn('sy-'+x.t+'-L',x.u,'1')} R ${_kIn('sy-'+x.t+'-R',x.u,'1')}</span>`, x.how)).join('')+
+    `<div style="display:flex;gap:10px;align-items:center;margin-top:10px"><button type="button" class="subtab sm on" onclick="saveSymTest(this)">Save test</button><span id="sy-msg" style="font-size:.7rem;color:var(--muted)"></span></div>`;
+}
+async function _saveHist(rows,date,btn,msgId){
+  const msg=document.getElementById(msgId);
+  if(!date){ msg.textContent='Pick a date.'; return; }
+  if(!rows.length){ msg.textContent='Fill in at least one value.'; return; }
+  btn.disabled=true; msg.textContent='Saving…';
+  try{
+    const sb=_progSb||await getClient();
+    const at=new Date(date+'T12:00:00').toISOString();
+    const {error}=await sb.from('strength_log_history').upsert(rows.map(([k,v])=>({exercise_key:k,weight:String(v),logged_on:date,logged_at:at})),{onConflict:'owner_id,exercise_key,logged_on'});
+    if(error) throw error;
+    msg.textContent='Saved.'; await loadProgress();
+  }catch(e){ msg.textContent='Not saved — '+(e.message||'try again'); }
+  btn.disabled=false;
+}
+function saveKneeCheck(btn){
+  const rows=[];
+  KNEE_CHECK.forEach(m=>{ const el=document.getElementById('kc-'+m.k); if(!el) return;
+    if(m.k==='k-swell') rows.push([m.k, el.checked?1:0]);
+    else if(el.value!=='' && !isNaN(+el.value)) rows.push([m.k, +el.value]); });
+  _saveHist(rows, document.getElementById('kc-date').value, btn, 'kc-msg');
+}
+function saveSymTest(btn){
+  const rows=[];
+  SYM_TESTS.forEach(x=>['L','R'].forEach(s=>{ const el=document.getElementById(`sy-${x.t}-${s}`); if(el && el.value!=='' && !isNaN(+el.value)) rows.push([`t-${x.t}-${s}`, +el.value]); }));
+  _saveHist(rows, document.getElementById('sy-date').value, btn, 'sy-msg');
+}
+const _symColor=p=> p>=90? 'var(--ok)' : p>=80? 'var(--warn)' : 'var(--bad)';
+function renderKnee(by){
+  const kt=document.getElementById('progKnee'), st=document.getElementById('progSym');
+  if(kt) kt.innerHTML=KNEE_CHECK.map(m=>{
+    const pts=by[m.k]||[];
+    return _progTile(m.k, pts, {name:m.name, lower:true})
+      .replace('<div class="pcap"', `<div class="pd" style="color:var(--faint)">${esc(m.gate)}</div><div class="pcap"`);
+  }).join('');
+  if(st) st.innerHTML=SYM_TESTS.map(x=>{
+    const L=by[`t-${x.t}-L`]||[], R=by[`t-${x.t}-R`]||[];
+    const rd=Object.fromEntries(R.map(p=>[p.d,p.w]));
+    const pts=L.filter(p=>rd[p.d]>0).map(p=>({d:p.d,w:p.w/rd[p.d]*100}));
+    if(!pts.length) return _progTile('t-'+x.t, [], {name:x.name+' · left % of right', unit:'%', readonly:true});
+    const last=pts[pts.length-1];
+    return _progTile('t-'+x.t, pts, {name:x.name+' · left % of right', unit:'%', readonly:true, color:_symColor(last.w),
+      fmt:w=>Math.round(w)+'%',
+      delta:`L ${+(+L[L.length-1].w).toFixed(1)} · R ${+(+rd[last.d]).toFixed(1)} ${esc(x.u)} · gates 80 / 90 / 95%`});
+  }).join('');
 }
 // The three barbell lifts get pinned at the top, always shown even before a save.
 const _MAIN_LIFTS=['b-deadlift','a-squat','a-bench'];
 let _progSb=null;
-function _progTile(k,pts){
-  const form=`<div class="padd"><input type="date" max="${new Date().toISOString().slice(0,10)}" aria-label="Date"><input type="number" inputmode="decimal" step="0.5" min="0" placeholder="kg" aria-label="Weight in kg"><button type="button" onclick="progAdd(this,'${k}')">Add past entry</button><span class="pmsg"></span></div>`;
-  if(!pts.length) return `<details class="ptile"><summary><div class="pn">${esc(_liftName(k))}</div><div class="pv">—</div><div class="pd">nothing logged yet</div><div class="pcap"></div></summary>${form}</details>`;
+function _progTile(k,pts,o={}){
+  const u=o.unit!==undefined? o.unit : _unit(k), name=o.name||_liftName(k), lower=!!o.lower, ro=!!o.readonly;
+  const fv=w=> o.fmt? o.fmt(w) : _fmt(k,w);
+  const form= ro? '' : `<div class="padd"><input type="date" max="${new Date().toISOString().slice(0,10)}" aria-label="Date"><input type="number" inputmode="decimal" step="0.5" min="0" placeholder="${u||'0/1'}" aria-label="Value"><button type="button" onclick="progAdd(this,'${k}')">Add past entry</button><span class="pmsg"></span></div>`;
+  if(!pts.length) return `<details class="ptile"><summary><div class="pn">${esc(name)}</div><div class="pv">—</div><div class="pd">nothing logged yet</div><div class="pcap"></div></summary>${form}</details>`;
   const W=160,H=48,P=6, last=pts[pts.length-1], first=pts[0];
   const t=pts.map(p=>+new Date(p.d+'T00:00:00')), ws=pts.map(p=>p.w);
   const t0=Math.min(...t), t1=Math.max(...t), lo=Math.min(...ws), hi=Math.max(...ws);
@@ -2275,14 +2364,15 @@ function _progTile(k,pts){
   const area=xy.length>1? `<path d="${line} L${xy[xy.length-1][0]} ${H} L${xy[0][0]} ${H} Z" fill="var(--accent)" opacity=".1"/>` : '';
   const [ex,ey]=xy[xy.length-1];
   const d=last.w-first.w;
-  const delta = pts.length<2 ? `first logged ${_pDate(first.d)}`
-    : `<span style="color:${d>0?'var(--ok)':d<0?'var(--bad)':'var(--muted)'}">${d>0?'▲':d<0?'▼':'■'}</span> ${d>0?'+':''}${+d.toFixed(1)} kg since ${_pDate(first.d)}`;
+  const good=lower? d<0 : d>0, bad=lower? d>0 : d<0;
+  const delta = o.delta? o.delta : pts.length<2 ? `first logged ${_pDate(first.d)}`
+    : `<span style="color:${good?'var(--ok)':bad?'var(--bad)':'var(--muted)'}">${d>0?'▲':d<0?'▼':'■'}</span> ${d>0?'+':''}${+d.toFixed(1)}${u&&!u.startsWith('/')?' '+u:''} since ${_pDate(first.d)}`;
   const cap = pts.length<2 ? 'the line starts with your next save' : `${pts.length} saves · latest ${_pDate(last.d)}`;
-  const rows=pts.slice().reverse().map(p=>`<tr><td>${_pDate(p.d)}</td><td>${_kg(p.w)}<button type="button" title="Remove this entry" aria-label="Remove ${_pDate(p.d)}" onclick="progDel(this,'${k}','${p.d}')">✕</button></td></tr>`).join('');
+  const rows=pts.slice().reverse().map(p=>`<tr><td>${_pDate(p.d)}</td><td>${fv(p.w)}${ro?'':`<button type="button" title="Remove this entry" aria-label="Remove ${_pDate(p.d)}" onclick="progDel(this,'${k}','${p.d}')">✕</button>`}</td></tr>`).join('');
   return `<details class="ptile"><summary>`+
-    `<div class="pn">${esc(_liftName(k))}</div>`+
-    `<div class="pv">${+last.w.toFixed(1)}<small>kg</small></div><div class="pd">${delta}</div>`+
-    `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="${esc(_liftName(k))}: ${pts.map(p=>_pDate(p.d)+' '+_kg(p.w)).join(', ')}" data-pts='${JSON.stringify(xy.map((q,i)=>[q[0],q[1],pts[i].d,pts[i].w]))}' onpointermove="progHover(event,this)" onpointerleave="progHover(null,this)">`+
+    `<div class="pn">${esc(name)}</div>`+
+    `<div class="pv"${o.color?` style="color:${o.color}"`:''}>${k==='k-swell'?fv(last.w):+last.w.toFixed(1)+(u?`<small>${esc(u)}</small>`:'')}</div><div class="pd">${delta}</div>`+
+    `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="${esc(name)}: ${pts.map(p=>_pDate(p.d)+' '+fv(p.w)).join(', ')}" data-u="${esc(u)}" data-k="${k}" data-pts='${JSON.stringify(xy.map((q,i)=>[q[0],q[1],pts[i].d,pts[i].w]))}' onpointermove="progHover(event,this)" onpointerleave="progHover(null,this)">`+
       `<line x1="0" y1="${H-.5}" x2="${W}" y2="${H-.5}" stroke="var(--line)" stroke-width="1"/>`+
       area+(xy.length>1?`<path d="${line}" fill="none" stroke="var(--accent)" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" vector-effect="non-scaling-stroke"/>`:'')+
       `<line class="px" x1="0" y1="0" x2="0" y2="${H}" stroke="var(--muted)" stroke-width="1" opacity="0"/>`+
@@ -2298,7 +2388,7 @@ function _progTile(k,pts){
 async function progAdd(btn,k){
   const f=btn.parentNode, [d,w]=f.querySelectorAll('input'), msg=f.querySelector('.pmsg');
   const kg=parseFloat(w.value);
-  if(!d.value||isNaN(kg)||kg<0){ msg.textContent='Pick a date and a weight.'; return; }
+  if(!d.value||isNaN(kg)||kg<0){ msg.textContent='Pick a date and a value.'; return; }
   btn.disabled=true; msg.textContent='Saving…';
   const {error}=await _progSb.from('strength_log_history').upsert(
     {exercise_key:k,weight:String(kg),logged_on:d.value,logged_at:new Date(d.value+'T12:00:00').toISOString()},
@@ -2325,7 +2415,7 @@ function progHover(ev,svg){
   let n=pts[0]; for(const p of pts) if(Math.abs(p[0]-px)<Math.abs(n[0]-px)) n=p;
   x.setAttribute('x1',n[0]); x.setAttribute('x2',n[0]); x.setAttribute('opacity',.6);
   dot.setAttribute('cx',n[0]); dot.setAttribute('cy',n[1]); dot.setAttribute('opacity',1);
-  cap.textContent = svg.dataset.unit==='km' ? `w/c ${_pDate(n[2])} · long run ${(+n[3]).toFixed(1)} km` : `${_pDate(n[2])} · ${_kg(n[3])}`;
+  cap.textContent = svg.dataset.unit==='km' ? `w/c ${_pDate(n[2])} · long run ${(+n[3]).toFixed(1)} km` : svg.dataset.u==='%' ? `${_pDate(n[2])} · left ${Math.round(n[3])}% of right` : `${_pDate(n[2])} · ${_fmt(svg.dataset.k,n[3])}`;
 }
 
 // ---- Fitness · Progress · Running (Strava) ---------------------------------
@@ -3094,7 +3184,7 @@ renderHealth();
 loadGut();
 
 // ---- expose handlers used by inline onclick / onkeydown ---------------------
-window.go=go; window.saveQuote=saveQuote; window.toggleDock=toggleDock; window.sendMsg=sendMsg; window.ackReminder=ackReminder; window.toggleHabit=toggleHabit; window.resolveGoal=resolveGoal; window.scanFortiorMail=scanFortiorMail; window.fitTab=fitTab; window.strSub=strSub; window.hlTab=hlTab; window.gutView=gutView; window.schedPhase=schedPhase; window.saveStrength=saveStrength; window.strVid=strVid; window.progHover=progHover; window.runBarHover=runBarHover; window.progAdd=progAdd; window.progDel=progDel; window.rgPrint=rgPrint; window.rgInit=rgInit; window.toggleWk=toggleWk; window.toggleLw=toggleLw;
+window.go=go; window.saveQuote=saveQuote; window.toggleDock=toggleDock; window.sendMsg=sendMsg; window.ackReminder=ackReminder; window.toggleHabit=toggleHabit; window.resolveGoal=resolveGoal; window.scanFortiorMail=scanFortiorMail; window.fitTab=fitTab; window.strSub=strSub; window.hlTab=hlTab; window.gutView=gutView; window.schedPhase=schedPhase; window.saveStrength=saveStrength; window.strVid=strVid; window.progHover=progHover; window.runBarHover=runBarHover; window.progAdd=progAdd; window.progDel=progDel; window.saveKneeCheck=saveKneeCheck; window.saveSymTest=saveSymTest; window.rgPrint=rgPrint; window.rgInit=rgInit; window.toggleWk=toggleWk; window.toggleLw=toggleLw;
 
 // ---- header: time-of-day greeting + live date/clock ------------------------
 function updateHeader(){

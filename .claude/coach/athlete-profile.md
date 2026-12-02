@@ -28,4 +28,5 @@ _Maintained by the `physical-coach` subagent. Edit freely._
 - Wrote "knee not great today" on 25 Sep 2026 (at ~65 km/week).
 - Since the marathon: left knee pain, and attempts to rebuild keep stalling.
 - 29 Nov 2026 symptoms: pain on the INSIDE and FRONT of the knee; worst at the start of a run, on stairs and after sitting a while. No swelling, locking, catching or giving way. The athlete feels no physio visit is needed (nothing new).
+- Flexion: the last ~10° of left-knee bend has been missing SINCE APRIL (stable, not new). Deep squats are pain-free and fine; just don't force end-range under load. Tracked weekly as heel-to-buttock gap (dashboard Progress → Knee).
 - Working interpretation (coach, not a diagnosis): an irritable patellofemoral / medial knee from overload. No mechanical meniscal signs. Send to a physio if swelling, locking or giving way appear, or if there is no clear improvement in 2–3 weeks.

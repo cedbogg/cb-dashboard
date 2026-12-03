@@ -39,3 +39,9 @@ _Dated entries appended by the `physical-coach` subagent: plan given, how sessio
 - Spanish squats removed everywhere (athlete's call). Gym B gets an eccentric step-down and a single-leg leg press; Gym A gets single-leg balance in prep.
 - Dashboard Progress → Knee: weekly check (bend gap cm, stairs 0–10, km-1 0–10, swelling) and monthly left-vs-right test (single-leg wall sit s, single-leg leg press reps, eyes-closed balance s) shown as left % of right against 80/90/95% gates. Stored in strength_log_history under k-* and t-* keys. Holds now log seconds.
 - First knee check: Mon 7 Dec. First left-vs-right test: Mon 7 Dec (baseline).
+
+## 2026-12-03: 24-hour check after the week-1 run
+- Athlete: "knee doesn't hurt today". The 24-h check after the 2 Dec run is clean.
+- Week 2 (7–13 Dec) confirmed: 2 runs, Tue and Sat, each 25–30 min continuous easy (walk breaks allowed), with the warm-up. Dashboard plan updated to match. Don't go past 30 min until week 3.
+- Rest of week 1 unchanged: no extra run.
+- Mon 7 Dec: first knee check + left-vs-right baseline (calendar reminders set).

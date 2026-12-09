@@ -39,3 +39,16 @@ _Dated entries appended by the `physical-coach` subagent: plan given, how sessio
 - Spanish squats removed everywhere (athlete's call). Gym B gets an eccentric step-down and a single-leg leg press; Gym A gets single-leg balance in prep.
 - Dashboard Progress → Knee: weekly check (bend gap cm, stairs 0–10, km-1 0–10, swelling) and monthly left-vs-right test (single-leg wall sit s, single-leg leg press reps, eyes-closed balance s) shown as left % of right against 80/90/95% gates. Stored in strength_log_history under k-* and t-* keys. Holds now log seconds.
 - First knee check: Mon 7 Dec. First left-vs-right test: Mon 7 Dec (baseline).
+
+## 2026-12-03: 24-hour check after the week-1 run
+- Athlete: "knee doesn't hurt today". The 24-h check after the 2 Dec run is clean.
+- Week 2 (7–13 Dec) confirmed: 2 runs, Tue and Sat, each 25–30 min continuous easy (walk breaks allowed), with the warm-up. Dashboard plan updated to match. Don't go past 30 min until week 3.
+- Rest of week 1 unchanged: no extra run.
+- Mon 7 Dec: first knee check + left-vs-right baseline (calendar reminders set).
+
+## 2026-12-09: Right knee (new to the log)
+- Athlete: RIGHT knee has hurt since NYC. Outside of the knee, starts after ~4 km, feels like tightness. A different pain from the left.
+- Read: the pattern fits iliotibial band (ITB) irritation. Check: tender over the bony bump ~2–3 cm above the outer joint line. If pain is on the joint line itself, or there's swelling, catching or pain on twisting, think lateral meniscus and see the physio.
+- Plan: no ITB stretching (the band doesn't lengthen); foam roll TFL/glutes/outer quad only. Add hip-abductor strength (hip hike on a step, side plank with leg lift) to both legs. Keep cadence ~170 (it was 167 on 8 Dec, up from 163). Flat, non-cambered routes; switch loop direction each run; no downhills. Keep runs under the ~4 km onset, or put a walk break before it.
+- Strava: the 5 and 6 Dec "Inclined walk" sessions are logged as Run (5.2 km each). Ask the athlete to change them to Walk, or they inflate run stats.
+- Strava 8 Dec run: 4.57 km in 31:52 (6:58/km), cadence 167.

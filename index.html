@@ -1999,13 +1999,14 @@ const STR_A=[
   ['Wall sit (isometric)','4×30–45s','Knee','wall sit exercise','P1 ~60–80°. P2 DB on lap. P3 single-leg holds (the monthly left-vs-right test).','a-wallsit'],
   ['Goblet squat → box','3×10 → 4×6','Knee','goblet box squat tempo','Sit to a box at pain-free depth, 3-sec lower, upright torso.','a-goblet'],
   ['Leg extension — inner range','3×12','Knee','terminal knee extension leg extension','Last ~30° only early; P3 full pain-free range, heavier.','a-legext'],
+  ['Hip hike (pelvic drop)','3×15/leg','Glute','hip hike pelvic drop step glute medius','On a step, free hip drops then lifts level using the standing hip only. Both legs — glute med for the right knee’s outer pain and the left knee. Hold a DB once 15 is easy.','g-hiphike'],
   ['Strength'],
   ['Back squat','4×6–8','Knee','barbell back squat form','Full pain-free depth, controlled tempo; add load per the knee governor.','a-squat'],
   ['Hip thrust','3×8–10','Glute','barbell hip thrust form','Big glute driver, minimal knee load — push it.','a-hipthrust'],
   ['Bench press','4×6–8','Push','bench press form','','a-bench'],
   ['Chest-supported DB row','3×10','Pull','chest supported dumbbell row','Supported = no loaded lumbar flexion.','a-row'],
   ['Core finisher'],
-  ['Side plank (McGill)','3×20–30s/side','Core','mcgill side plank','Obliques/QL/glute-med, spine-sparing, zero knee load.'],
+  ['Side plank + top-leg lift','3×8–10/side','Core','side plank hip abduction leg lift','Hips high, lift the top leg ~30 cm, 2-sec lower. Obliques plus glute med under load, spine-sparing.'],
   ['Pallof press','3×10/side','Core','pallof press','Anti-rotation — protects the disc.','a-pallof'],
   ['Farmer’s carry','3×40m','Core','farmers carry exercise','','a-farmer']
 ];
@@ -2027,11 +2028,12 @@ const STR_B=[
   ['Single-leg leg press','3×10/leg','Knee','single leg leg press form','One leg at a time, same weight both legs, left first. Full pain-free depth; stop short of forcing the last few degrees of bend. Left should match the right’s reps.','b-sllp','',['Start light: about 40% of your two-leg press',5]],
   ['Step-up (controlled)','3×8/side','Knee','dumbbell step up exercise','Low box, drive through the heel, no push-off from the trailing leg.','b-stepup'],
   ['Single-leg RDL','3×8/side','Knee','single leg romanian deadlift','Hamstring + balance + proprioception. Light, slow, controlled.','b-slrdl'],
+  ['Hip hike (pelvic drop)','3×15/leg','Glute','hip hike pelvic drop step glute medius','On a step, free hip drops then lifts level using the standing hip only. Both legs — glute med for the right knee’s outer pain and the left knee. Hold a DB once 15 is easy.','g-hiphike'],
   ['Pull'],
   ['Pull-ups / lat pulldown','4×6–8','Pull','pull up form','Assisted as needed; manage grip vs the elbow.','b-pull'],
   ['Run-prep + core finisher'],
   ['Standing calf raise','3×12/side','Knee','single leg standing calf raise','Primary shock absorber for the knee. Single-leg, full range, weighted as able.','b-calf'],
-  ['Side plank + clam / band walk','3×12','Core','clamshell band walk glute med','Glute-med — controls the inward knee collapse that stresses a meniscus.']
+  ['Side plank + top-leg lift','3×8–10/side','Core','side plank hip abduction leg lift','Glute med under load — controls the inward knee collapse that stresses a meniscus and the outward squeeze on the IT band.']
 ];
 // Home sessions — the strength programme's A–E (lower, upper, add-on, short
 // lower, upper/full) cut to two, keeping only what a power tower, dumbbells and
@@ -2054,12 +2056,13 @@ const HOME_A=[
   ['Goblet squat → box','3×6–8','Knee','goblet box squat tempo','Heaviest KB, 3-sec lower, full pain-free depth (deep is fine). Don’t force the last ~10° of knee bend under load. The home version of the front squat — the slow lower is what makes a light bell count.','h-goblet','MWHIs0zxkCU',['24 kg — your gym goblet best (a DB held on end if the KB is 16)',4]],
   ['Side-lying hip abduction','3×15/side','Glute','side lying hip abduction glute medius','Replaces the Bulgarian split squat while the knee settles. Top leg slightly behind, toes forward, slow 3-sec lowering. Hip control takes load off the front of the knee.','h-hipabd','',['Bodyweight — add an ankle weight later',0]],
   ['Terminal knee extension (band)','3×15/leg','Knee','terminal knee extension band','Band behind the knee, anchored in front. Straighten fully and squeeze the quad for 2 sec. Pain-free quad work for the front of the knee.','h-tke','',['Light band',0]],
+  ['Hip hike (pelvic drop)','3×15/leg','Glute','hip hike pelvic drop step glute medius','Stand on one leg on a step, let the free hip drop, then lift it level using the standing hip only. Knee straight, no leaning. Both legs: glute med is the fix for the right knee’s outer pain (IT band) and protects the left.','h-hiphike','',['Bodyweight → hold a DB',2]],
   ['Single-leg balance','3×30s/leg','Knee','single leg balance knee proprioception','Barefoot, soft knee (~20°), hips level. Progress: eyes closed → on a cushion → reach the free foot forward/side/back. Left first; match the right. Log your best eyes-closed hold on the left.','h-balance','',['Bodyweight — log seconds',0]],
   ['DB Romanian deadlift','3×6–8','Hinge','dumbbell romanian deadlift form','Replaces trap-bar deadlift and good morning. Soft knees, push the hips back, hamstrings hold tension at length.','h-rdl','hQgFixeXdZo',['22–24 kg per hand — from your 80 kg deadlift',2]],
   ['Calves, core + carry (~13 min)'],
   ['Seated calf raise','3×12–15','Knee','seated bent knee calf raise soleus','Knee bent, KB or DB on the knees, 3-sec lowering. The soleus takes more load per stride than any other muscle in your leg.','h-calfbent','71lLP3aglGQ',['16 kg on the knees',4]],
   ['Vertical knee raise','3×10–12','Core','captains chair knee raise','On the tower’s arm pads. Slow, no swinging. Drop to lying leg-lowers if the back grumbles.','h-vkr','9APysM090aI',['Bodyweight',0]],
-  ['Side plank (McGill)','2×30s/side','Core','mcgill side plank','Feet split, hips and shoulders stacked. Resists bending sideways — what keeps your hips level late in a run.','h-sideplank','VAPN4CmUWqk',['Bodyweight',0]],
+  ['Side plank + top-leg lift','2×8–10/side','Core','side plank hip abduction leg lift','Feet stacked, hips high, lift the top leg ~30 cm and lower in 2 sec. Glute med under load: outer-knee (IT band) and inner-knee protection. Drop to knees-bent if the back grumbles.','','',['Bodyweight',0]],
   ['Farmer’s carry','3×40m','Core','dumbbell farmers carry','A DB in each hand, walk tall — shoulders down, ribs down, short quick steps. Grip, upper back and trunk at once; build toward 2×30 kg.','h-farmer','7mzKcADa46c',['22 kg per hand — about half your 80 kg deadlift in total',2]]
 ];
 const HOME_B=[
@@ -2079,9 +2082,11 @@ const HOME_B=[
   ['Low step-up (slow lowering)','3×8/leg','Knee','low step up eccentric knee','Knee phase: a ~20 cm step, not knee-high. Step up, then take 3 sec to lower. Knee tracks over the 2nd toe. Back to knee-high once stairs are pain-free.','h-lowstep','',['8–10 kg per hand',2]],
   ['Lateral step-down (slow)','3×8/leg','Knee','lateral step down knee control','Stand side-on on a 10–15 cm step, lower the free heel to tap the floor in 3 sec. Knee stays over the 2nd toe, no hip drop. Control first; raise the step only when the left looks like the right.','','',['Bodyweight',0]],
   ['Banded lateral walk','3×12 steps/side','Glute','banded lateral walk','Replaces the front lunge while the knee settles. Mini band above the knees, quarter squat, slow steps. Glute med keeps the knee from collapsing inward.','','',['Mini band',0]],
+  ['Hip hike (pelvic drop)','3×15/leg','Glute','hip hike pelvic drop step glute medius','Stand on one leg on a step, let the free hip drop, then lift it level using the standing hip only. Knee straight, no leaning. Both legs: glute med is the fix for the right knee’s outer pain (IT band) and protects the left.','h-hiphike','',['Bodyweight → hold a DB',2]],
   ['DB bicep curl (optional)','2×12–15','Pull','dumbbell bicep curl form','First to go if time is short. Yes, really — you’ve earned it.','h-curl','nBzLCE-dcRQ',['10–12 kg per hand',2]],
   ['Calves + core (~10 min) · never skip the calves'],
   ['Single-leg standing calf raise','3×12–15/leg','Knee','single leg standing calf raise','Off a step, DB in the same-side hand. 3 sec up, 3 sec down, full stretch at the bottom.','h-calfsl','vucf2Xk5bp8',['15 kg — your gym number',2]],
+  ['Side plank + top-leg lift','2×8–10/side','Core','side plank hip abduction leg lift','Feet stacked, hips high, lift the top leg ~30 cm and lower in 2 sec. Glute med under load: outer-knee (IT band) and inner-knee protection. Drop to knees-bent if the back grumbles.','','',['Bodyweight',0]],
   ['KB suitcase carry','2×40m/side','Core','kettlebell suitcase carry','One heavy KB in one hand, walk tall. Resists leaning — plus grip. Hallway laps are fine.','h-carry','iq5D5SU2Oq4',['24–28 kg, one hand — heaviest DB you own',2]],
   ['Dead bug','2×8/side','Core','dead bug exercise','Back flat to the floor the whole time, slow. Resists arching — spine-safe.','h-deadbug','3eqodmkpkfA',['Bodyweight',0]]
 ];

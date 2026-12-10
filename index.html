@@ -2090,10 +2090,27 @@ const HOME_B=[
   ['KB suitcase carry','2×40m/side','Core','kettlebell suitcase carry','One heavy KB in one hand, walk tall. Resists leaning — plus grip. Hallway laps are fine.','h-carry','iq5D5SU2Oq4',['24–28 kg, one hand — heaviest DB you own',2]],
   ['Dead bug','2×8/side','Core','dead bug exercise','Back flat to the floor the whole time, slow. Resists arching — spine-safe.','h-deadbug','3eqodmkpkfA',['Bodyweight',0]]
 ];
+// Form clips by exercise name, so every strength row plays inline (a row's own id wins).
+const _VID={
+  'McKenzie press-up':'kFZ8-rMItKk','Cat–camel':'V-zycfsFjq0','Half-kneeling hip-flexor stretch':'Bfb-9dIWEr4',
+  'Piriformis / figure-4 stretch':'-g0nuyTHMrI','Banded clamshell':'ymjOGuPjOSE','Clamshell':'xfQ4dx6QAdw',
+  'Banded side-step (monster walk)':'0Tka2izzjYc','Banded lateral walk':'pzQ2M_iY0D8',
+  'Glute bridge — ball squeeze / single-leg':'PNU8U6nB6Hs','Single-leg balance':'PijFGN0S7p4',
+  'Wall sit (isometric)':'JaZNYM3zAP0','Wall sit':'JaZNYM3zAP0','Goblet squat → box':'MWHIs0zxkCU',
+  'Leg extension — inner range':'xAUvXdHu1sI','Hip hike (pelvic drop)':'0zjIoNWo6XI',
+  'Back squat':'QLbMsabhBqY','Hip thrust':'pBH7pKHn-dI','Bench press':'CCz1_8Xoioo',
+  'Chest-supported DB row':'h2Xafysr43E','Side plank + top-leg lift':'1JUIygPZ47s','Pallof press':'LA6Uc5yIV1c',
+  'Farmer’s carry':'7mzKcADa46c','Deadlift':'cclUh49qOww','Eccentric step-down':'KVrReQL7R9o',
+  'Lateral step-down (slow)':'KVrReQL7R9o','Split squat → Bulgarian (phased)':'iwV9rTHKrOg',
+  'Single-leg leg press':'PXQGlgQJwUw','Step-up (controlled)':'Zp7RG4jFScw','Single-leg RDL':'pJewPISyHjw',
+  'Pull-ups / lat pulldown':'9yVGh3XbJ34','Standing calf raise':'vucf2Xk5bp8',
+  'Side-lying hip abduction':'9dJVwNzbH7s','Terminal knee extension (band)':'RxfyM9_CRjw',
+  'Low step-up (slow lowering)':'Q-Ojy4Sorxw'
+};
 function _strRows(list){
   return list.map(r=>{
     if(r.length===1) return `<div style="font-family:var(--mono);font-size:.6rem;font-weight:600;letter-spacing:1.5px;text-transform:uppercase;color:var(--accent);padding:12px 0 4px">${esc(r[0])}</div>`;
-    const [n,p,tag,q,note,k,vid,reco]=r;
+    const [n,p,tag,q,note,k,ownVid,reco]=r; const vid=ownVid||_VID[n];
     const chip = tag?`<span style="font-size:.55rem;font-weight:700;letter-spacing:.5px;text-transform:uppercase;color:#fff;background:${_TAGC[tag]||'var(--muted)'};padding:2px 6px;border-radius:4px">${tag}</span>`:'';
     const input = k?`<span style="display:inline-flex;align-items:center;gap:5px;margin-left:auto"><input class="strwt" data-key="${k}" type="number" inputmode="decimal" step="0.5" min="0" placeholder="${_unit(k)}" onchange="saveStrength(this.dataset.key,this.value,this)" style="width:64px;background:var(--ink);border:1px solid var(--line);border-radius:6px;padding:4px 7px;color:var(--text);font-family:var(--body);font-size:.8rem"><span style="font-size:.6rem;color:var(--faint)">${_unit(k)}</span><span class="strstamp" style="font-size:.58rem;color:var(--ok)"></span></span>`:'';
     const btn='font-size:.6rem;color:var(--muted);border:1px solid var(--line);border-radius:5px;padding:2px 7px;text-decoration:none;background:none;cursor:pointer;font-family:inherit';

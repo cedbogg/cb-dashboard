@@ -2115,7 +2115,7 @@ function _strRows(list){
     const input = k?`<span style="display:inline-flex;align-items:center;gap:5px;margin-left:auto"><input class="strwt" data-key="${k}" type="number" inputmode="decimal" step="0.5" min="0" placeholder="${_unit(k)}" onchange="saveStrength(this.dataset.key,this.value,this)" style="width:64px;background:var(--ink);border:1px solid var(--line);border-radius:6px;padding:4px 7px;color:var(--text);font-family:var(--body);font-size:.8rem"><span style="font-size:.6rem;color:var(--faint)">${_unit(k)}</span><span class="strstamp" style="font-size:.58rem;color:var(--ok)"></span></span>`:'';
     const btn='font-size:.6rem;color:var(--muted);border:1px solid var(--line);border-radius:5px;padding:2px 7px;text-decoration:none;background:none;cursor:pointer;font-family:inherit';
     const form = vid
-      ? `<button type="button" onclick="strVid(this,'${vid}')" style="${btn}">▶ form</button><a href="https://www.youtube.com/watch?v=${vid}" target="_blank" rel="noopener" style="${btn}">YouTube ↗</a>`
+      ? `<button type="button" onclick="strVid(this,'${vid}')" style="${btn}">▶ form</button>`
       : `<a href="${_yt(q)}" target="_blank" rel="noopener" style="${btn}">▶ form</a>`;
     const rec = reco? `<div class="strreco" data-start="${esc(reco[0])}" data-step="${+reco[1]||0}" style="font-size:.68rem;color:var(--accent);margin-top:4px">${_recoText(reco[0],+reco[1]||0,'')}</div>` : '';
     return `<div class="strrow" style="padding:10px 0;border-bottom:1px solid var(--line)">`+
@@ -2150,7 +2150,7 @@ function renderStrength(){
     'Never stack risk — don’t add load AND depth AND a new exercise in the same week.']
     .map((t,i)=>`<div style="padding:8px 0;border-bottom:1px solid var(--line);font-size:.8rem"><b style="color:var(--accent)">${i+1}.</b> ${esc(t)}</div>`).join('')+
     `<div style="padding:8px 10px;margin-top:8px;background:rgba(224,162,60,.08);border-left:3px solid var(--warn);border-radius:0 8px 8px 0;font-size:.75rem"><b>Concurrent-load watch:</b> leg-heavy 2×/week on top of a running return. The run is the priority signal — if long-run quality drops or the knee complains, cut strength leg volume before the run. Upper body sheds first in peak weeks.</div>`+
-    `<div style="padding:8px 10px;margin-top:6px;background:rgba(74,144,217,.10);border-left:3px solid #4a90d9;border-radius:0 8px 8px 0;font-size:.75rem"><b>Bent-knee calf raise — 4×/week, 3×12–15.</b> Knee ~30°, 3-sec lowering, loaded once bodyweight is easy. A real training stimulus, not a mobility dose — two sessions a week won’t cover it, so it has to land on off days too. The soleus absorbs 6–8× bodyweight per stride and is the failure point in the last 5 km. <a href="${_yt('seated bent knee calf raise soleus')}" target="_blank" rel="noopener" style="color:var(--muted)">▶ form</a></div>`+
+    `<div class="strrow" style="padding:8px 10px;margin-top:6px;background:rgba(74,144,217,.10);border-left:3px solid #4a90d9;border-radius:0 8px 8px 0;font-size:.75rem"><b>Bent-knee calf raise — 4×/week, 3×12–15.</b> Knee ~30°, 3-sec lowering, loaded once bodyweight is easy. A real training stimulus, not a mobility dose — two sessions a week won’t cover it, so it has to land on off days too. The soleus absorbs 6–8× bodyweight per stride and is the failure point in the last 5 km. <button type="button" onclick="strVid(this,'71lLP3aglGQ')" style="font-size:.6rem;color:var(--muted);border:1px solid var(--line);border-radius:5px;padding:2px 7px;background:none;cursor:pointer;font-family:inherit">▶ form</button><div class="strvid"></div></div>`+
     `<div style="padding:8px 10px;margin-top:6px;background:rgba(63,182,139,.08);border-left:3px solid var(--ok);border-radius:0 8px 8px 0;font-size:.75rem"><b>Protein:</b> 1.8–2.2 g/kg/day, 30–40g within ~2h of each session.</div>`;
   const _box=(c,bg,html)=>`<div style="padding:8px 10px;margin-top:6px;background:${bg};border-left:3px solid ${c};border-radius:0 8px 8px 0;font-size:.75rem">${html}</div>`;
   const homeGov=
@@ -2242,7 +2242,7 @@ function _mobRows(rows){
   return rows.map(([n,dose,freq,area,q,note,vid])=>{
     const chip=`<span style="font-size:.55rem;font-weight:700;letter-spacing:.5px;text-transform:uppercase;color:#fff;background:${_MOBC[area]||'var(--muted)'};padding:2px 6px;border-radius:4px">${esc(area)}</span>`;
     const form=vid
-      ? `<button type="button" onclick="strVid(this,'${vid}')" style="${btn}">▶ form</button><a href="https://www.youtube.com/watch?v=${vid}" target="_blank" rel="noopener" style="${btn}">YouTube ↗</a>`
+      ? `<button type="button" onclick="strVid(this,'${vid}')" style="${btn}">▶ form</button>`
       : `<a href="${_yt(q)}" target="_blank" rel="noopener" style="${btn}">▶ YouTube</a>`;
     return `<div class="strrow" style="padding:10px 0;border-bottom:1px solid var(--line)">`+
       `<div style="display:flex;justify-content:space-between;gap:8px;align-items:baseline"><span style="font-size:.85rem;font-weight:500">${esc(n)}</span>`+

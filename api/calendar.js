@@ -41,7 +41,7 @@ function expandEvent(ev, rangeStart, rangeEnd, out) {
   if (ev.rrule) {
     // Recurring (weekly meetings, …). rrule.between gives the occurrence start
     // dates; apply the overrides/cancellations node-ical parsed.
-    const exdates = Object.keys(ev.exdate || {}).map(k => new Date(k).getTime());
+    const exdates = Object.values(ev.exdate || {}).map(d => new Date(d).getTime());
     const occurrences = ev.rrule.between(rangeStart, rangeEnd, true);
     for (const occ of occurrences) {
       const key = occ.toISOString().slice(0, 10);

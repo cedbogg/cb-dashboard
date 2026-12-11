@@ -888,6 +888,8 @@
       <details class="panel" style="margin-bottom:18px"><summary style="cursor:pointer;font-size:.8rem">Log this month’s left-vs-right test</summary><div id="symForm"></div></details>
       <div class="sec-ey">Running · from Strava</div>
       <div id="progRun"><div class="s">Loading…</div></div>
+      <div class="sec-ey">Strength sessions · what you did</div>
+      <div id="progSess"><div class="s">Loading…</div></div>
       <div class="sec-ey">Main lifts</div>
       <div class="pgrid" id="progMain"><div class="s">Loading…</div></div>
       <div class="sec-ey">Strength (Home)</div>
@@ -2383,7 +2385,56 @@ async function loadProgress(){
   fill(gym, keys.filter(k=>!/^(h|k|t)-/.test(k) && !_MAIN_LIFTS.includes(k)));
   renderKnee(by);
   loadRunProgress(sb);
+  loadSessHistory(sb);
 }
+// ---- Fitness · Progress · Strength sessions — one card per logged session
+// (from strength_session_logs), newest first; tap to see each exercise.
+const _SESS={'gym-a':['Gym A','Knee + Push',()=>STR_A],'gym-b':['Gym B','Hinge + Pull',()=>STR_B],
+  'home-a':['Home A','Lower + Pull',()=>HOME_A],'home-b':['Home B','Press + Single-leg',()=>HOME_B]};
+let _sessShown=10;
+async function loadSessHistory(sb){
+  const el=document.getElementById('progSess'); if(!el) return;
+  const {data,error}=await sb.from('strength_session_logs').select('session,session_date,exercise,status,weight').order('session_date',{ascending:false});
+  if(error){ el.innerHTML=`<div class="s">Couldn’t load your sessions — ${esc(error.message||'try again')}</div>`; return; }
+  const by={};
+  (data||[]).forEach(r=>{ const k=r.session_date+'|'+r.session; (by[k]||=[]).push(r); });
+  const keys=Object.keys(by).sort((a,b)=>a<b?1:-1);
+  if(!keys.length){ el.innerHTML='<div class="panel"><div class="s">No sessions logged yet. Tick ✓ / ✗ on a Strength (Gym) or Strength (Home) session and it appears here.</div></div>'; return; }
+  const today=new Date(), cut=_isoLocal(new Date(today.getFullYear(),today.getMonth(),today.getDate()-27));
+  const recent=keys.filter(k=>k.split('|')[0]>=cut);
+  let done=0,tot=0; recent.forEach(k=>{ const [,s]=k.split('|'); tot+=_sessList(s).length; done+=by[k].filter(r=>r.status==='done').length; });
+  const head=`<div class="panel" style="margin-bottom:10px;display:flex;gap:18px;flex-wrap:wrap;font-size:.8rem">`+
+    `<span><b style="font-size:1.1rem;color:var(--accent)">${recent.length}</b> sessions · last 4 weeks</span>`+
+    `<span><b style="font-size:1.1rem;color:var(--accent)">${tot?Math.round(100*done/tot):0}%</b> of exercises done</span></div>`;
+  const cards=keys.slice(0,_sessShown).map(k=>_sessCard(k,by[k])).join('');
+  const more=keys.length>_sessShown?`<button type="button" onclick="sessMore()" style="margin-top:8px;font-size:.72rem;color:var(--muted);border:1px solid var(--line);border-radius:6px;padding:6px 12px;background:none;cursor:pointer;font-family:inherit">Show older sessions (${keys.length-_sessShown})</button>`:'';
+  el.innerHTML=head+cards+more;
+}
+function _sessList(sess){ const f=_SESS[sess]; return f?f[2]().filter(r=>r.length>1).map(r=>r[0]):[]; }
+function _sessCard(k,rows){
+  const [date,sess]=k.split('|'), meta=_SESS[sess]||[sess,'',()=>[]];
+  const m=Object.fromEntries(rows.map(r=>[r.exercise,r]));
+  const plan=_sessList(sess), extra=rows.map(r=>r.exercise).filter(x=>!plan.includes(x)); // renamed/removed moves still show
+  const all=[...plan,...extra];
+  const d=rows.filter(r=>r.status==='done').length, x=rows.filter(r=>r.status==='skipped').length, n=all.length;
+  const [y,mo,da]=date.split('-').map(Number);
+  const when=new Date(y,mo-1,da).toLocaleDateString('en-GB',{weekday:'short',day:'numeric',month:'short',year:'numeric'});
+  const bar=`<div style="display:flex;height:6px;border-radius:3px;overflow:hidden;background:var(--line);margin-top:6px">`+
+    `<span style="width:${100*d/n}%;background:var(--ok)"></span><span style="width:${100*x/n}%;background:var(--bad)"></span></div>`;
+  const list=all.map(ex=>{
+    const r=m[ex], st=r?r.status:'';
+    const icon=st==='done'?'<b style="color:var(--ok)">✓</b>':st==='skipped'?'<b style="color:var(--bad)">✗</b>':'<span style="color:var(--faint)">–</span>';
+    return `<div style="display:flex;gap:10px;align-items:baseline;padding:5px 0;border-bottom:1px solid var(--line);font-size:.78rem;${st?'':'color:var(--faint)'}">`+
+      `<span style="width:14px;text-align:center">${icon}</span><span style="flex:1">${esc(ex)}</span>`+
+      `<span style="font-family:var(--mono);font-size:.72rem;color:var(--accent)">${r&&r.weight?esc(r.weight):''}</span></div>`;
+  }).join('');
+  return `<details class="panel" style="margin-bottom:8px"><summary style="cursor:pointer;list-style:none">`+
+    `<div style="display:flex;justify-content:space-between;gap:8px;align-items:baseline"><span style="font-size:.85rem;font-weight:500">${esc(meta[0])} <span style="color:var(--muted);font-weight:400;font-size:.75rem">· ${esc(meta[1])}</span></span>`+
+    `<span style="font-family:var(--mono);font-size:.7rem;color:var(--muted);white-space:nowrap">${when}</span></div>`+
+    `<div style="font-size:.7rem;color:var(--muted);margin-top:3px">${d} done · ${x} skipped · ${n-d-x} not logged</div>${bar}</summary>`+
+    `<div style="margin-top:8px">${list}</div></details>`;
+}
+function sessMore(){ _sessShown+=10; getClient().then(loadSessHistory).catch(()=>{}); }
 // ---- Fitness · Progress · Knee — weekly check + monthly left-vs-right test.
 // Stored in strength_log_history like any lift (one value per key per day), so
 // no extra table: k-* keys for the weekly check, t-<test>-L / -R for the test.
@@ -3293,7 +3344,7 @@ renderHealth();
 loadGut();
 
 // ---- expose handlers used by inline onclick / onkeydown ---------------------
-window.go=go; window.saveQuote=saveQuote; window.toggleDock=toggleDock; window.sendMsg=sendMsg; window.ackReminder=ackReminder; window.toggleHabit=toggleHabit; window.resolveGoal=resolveGoal; window.scanFortiorMail=scanFortiorMail; window.fitTab=fitTab; window.strSub=strSub; window.hlTab=hlTab; window.gutView=gutView; window.schedPhase=schedPhase; window.saveStrength=saveStrength; window.strVid=strVid; window.markEx=markEx; window.sessPick=sessPick; window.sessShift=sessShift; window.loadSessLog=loadSessLog; window.progHover=progHover; window.runBarHover=runBarHover; window.progAdd=progAdd; window.progDel=progDel; window.saveKneeCheck=saveKneeCheck; window.saveSymTest=saveSymTest; window.rgPrint=rgPrint; window.rgInit=rgInit; window.toggleWk=toggleWk; window.toggleLw=toggleLw;
+window.go=go; window.saveQuote=saveQuote; window.toggleDock=toggleDock; window.sendMsg=sendMsg; window.ackReminder=ackReminder; window.toggleHabit=toggleHabit; window.resolveGoal=resolveGoal; window.scanFortiorMail=scanFortiorMail; window.fitTab=fitTab; window.strSub=strSub; window.hlTab=hlTab; window.gutView=gutView; window.schedPhase=schedPhase; window.saveStrength=saveStrength; window.strVid=strVid; window.markEx=markEx; window.sessPick=sessPick; window.sessShift=sessShift; window.sessMore=sessMore; window.loadSessLog=loadSessLog; window.progHover=progHover; window.runBarHover=runBarHover; window.progAdd=progAdd; window.progDel=progDel; window.saveKneeCheck=saveKneeCheck; window.saveSymTest=saveSymTest; window.rgPrint=rgPrint; window.rgInit=rgInit; window.toggleWk=toggleWk; window.toggleLw=toggleLw;
 
 // ---- header: time-of-day greeting + live date/clock ------------------------
 function updateHeader(){

@@ -366,6 +366,26 @@ where weight is not null and btrim(weight) <> ''
 on conflict (owner_id, exercise_key, logged_on) do nothing;
 
 -- ------------------------------------------------------------
+-- 15c. STRENGTH SESSION LOGS  (what was done in each session:
+--      date at the top of a session tab, ✓ / ✗ per exercise, with
+--      the weight in the box at the time of the tick).
+-- ------------------------------------------------------------
+create table if not exists strength_session_logs (
+  owner_id     uuid not null default auth.uid(),
+  session      text not null,          -- gym-a | gym-b | home-a | home-b
+  session_date date not null,
+  exercise     text not null,          -- exercise name as shown
+  status       text not null check (status in ('done','skipped')),
+  weight       text,
+  updated_at   timestamptz not null default now(),
+  primary key (owner_id, session, session_date, exercise)
+);
+create index if not exists strength_session_logs_date_idx on strength_session_logs (owner_id, session_date desc);
+alter table strength_session_logs enable row level security;
+drop policy if exists owner_all on strength_session_logs;
+create policy owner_all on strength_session_logs for all using (owner_id = auth.uid()) with check (owner_id = auth.uid());
+
+-- ------------------------------------------------------------
 -- 16. STRAVA ACTIVITIES  (synced from Strava; Fitness screen uses
 --     them for per-day actual km + per-week run/elliptical time).
 -- ------------------------------------------------------------

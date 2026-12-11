@@ -2096,10 +2096,37 @@ const _tickBtn='width:30px;height:28px;border-radius:6px;border:1px solid var(--
 const _ticks=`<span class="strtick" style="display:inline-flex;gap:4px"><button type="button" data-st="done" onclick="markEx(this)" title="Done" style="${_tickBtn}">✓</button><button type="button" data-st="skipped" onclick="markEx(this)" title="Skipped" style="${_tickBtn}">✗</button></span>`;
 function _sessBar(sess,list){
   const n=list.filter(r=>r.length>1).length;
-  return `<div class="strsess" data-sess="${sess}" data-n="${n}" style="display:flex;gap:10px;align-items:center;flex-wrap:wrap;padding:4px 0 10px;border-bottom:1px solid var(--line)">`+
+  const today=_isoLocal(new Date());
+  const arrow='width:32px;height:32px;border-radius:6px;border:1px solid var(--line);background:none;color:var(--text);font-size:1rem;cursor:pointer;font-family:inherit;line-height:1';
+  // Date shown as text; a transparent native date input sits over it so a tap
+  // still opens the picker, but it can never be left blank (no validation bubble).
+  return `<div class="strsess" data-sess="${sess}" data-n="${n}" data-date="${today}" style="display:flex;gap:10px;align-items:center;flex-wrap:wrap;padding:4px 0 10px;border-bottom:1px solid var(--line)">`+
     `<span style="font-family:var(--mono);font-size:.6rem;letter-spacing:1.5px;text-transform:uppercase;color:var(--muted)">Session date</span>`+
-    `<input type="date" class="strdate" value="${_isoLocal(new Date())}" onchange="loadSessLog('${sess}')" style="background:var(--ink);border:1px solid var(--line);border-radius:6px;padding:5px 8px;color:var(--text);font-family:var(--body);font-size:.82rem">`+
+    `<span style="display:inline-flex;align-items:center;gap:6px"><button type="button" onclick="sessShift('${sess}',-1)" aria-label="Previous day" style="${arrow}">‹</button>`+
+    `<span style="position:relative;display:inline-block"><span class="strdlabel" style="display:inline-block;min-width:118px;text-align:center;padding:6px 10px;border:1px solid var(--line);border-radius:6px;background:var(--ink);color:var(--text);font-size:.82rem;white-space:nowrap">${_sessLabel(today)}</span>`+
+    `<input type="date" class="strdate" value="${today}" onchange="sessPick(this)" oninvalid="event.preventDefault()" aria-label="Session date" style="position:absolute;inset:0;width:100%;height:100%;opacity:0;border:0;padding:0;margin:0;-webkit-appearance:none;appearance:none;cursor:pointer"></span>`+
+    `<button type="button" onclick="sessShift('${sess}',1)" aria-label="Next day" style="${arrow}">›</button></span>`+
     `<span class="strsum" style="font-size:.7rem;color:var(--muted);margin-left:auto">0/${n} logged</span></div>`;
+}
+function _sessLabel(iso){
+  const [y,m,d]=iso.split('-').map(Number), dt=new Date(y,m-1,d);
+  const t=dt.toLocaleDateString('en-GB',{weekday:'short',day:'numeric',month:'short'});
+  return iso===_isoLocal(new Date())?t+' · today':t;
+}
+function _sessSet(bar,iso){
+  bar.dataset.date=iso; bar.querySelector('.strdate').value=iso;
+  bar.querySelector('.strdlabel').textContent=_sessLabel(iso);
+  loadSessLog(bar.dataset.sess);
+}
+function sessPick(inp){
+  const bar=inp.closest('.strsess');
+  if(!inp.value){ inp.value=bar.dataset.date; return; } // cleared in the picker → keep the last date
+  _sessSet(bar,inp.value);
+}
+function sessShift(sess,days){
+  const bar=document.querySelector(`.strsess[data-sess="${sess}"]`); if(!bar) return;
+  const [y,m,d]=bar.dataset.date.split('-').map(Number);
+  _sessSet(bar,_isoLocal(new Date(y,m-1,d+days)));
 }
 const _isoLocal=x=>`${x.getFullYear()}-${String(x.getMonth()+1).padStart(2,'0')}-${String(x.getDate()).padStart(2,'0')}`;
 function _paintTick(row,st){
@@ -2119,7 +2146,7 @@ function _sessSum(panel){
 }
 async function loadSessLog(sess){
   const bar=document.querySelector(`.strsess[data-sess="${sess}"]`); if(!bar) return;
-  const panel=bar.parentNode, date=bar.querySelector('.strdate').value;
+  const panel=bar.parentNode, date=bar.dataset.date;
   panel.querySelectorAll('.strrow[data-ex]').forEach(r=>_paintTick(r,''));
   _sessSum(panel);
   if(!date) return;
@@ -2134,7 +2161,7 @@ async function loadSessLog(sess){
 }
 async function markEx(btn){
   const row=btn.closest('.strrow'), panel=row.closest('.panel'), bar=panel.querySelector('.strsess');
-  const sess=bar.dataset.sess, date=bar.querySelector('.strdate').value, ex=row.dataset.ex;
+  const sess=bar.dataset.sess, date=bar.dataset.date, ex=row.dataset.ex;
   const sum=bar.querySelector('.strsum');
   if(!date){ sum.textContent='pick a date first'; return; }
   const prev=row.dataset.st||'', st=prev===btn.dataset.st?'':btn.dataset.st; // tap again to clear
@@ -3266,7 +3293,7 @@ renderHealth();
 loadGut();
 
 // ---- expose handlers used by inline onclick / onkeydown ---------------------
-window.go=go; window.saveQuote=saveQuote; window.toggleDock=toggleDock; window.sendMsg=sendMsg; window.ackReminder=ackReminder; window.toggleHabit=toggleHabit; window.resolveGoal=resolveGoal; window.scanFortiorMail=scanFortiorMail; window.fitTab=fitTab; window.strSub=strSub; window.hlTab=hlTab; window.gutView=gutView; window.schedPhase=schedPhase; window.saveStrength=saveStrength; window.strVid=strVid; window.markEx=markEx; window.loadSessLog=loadSessLog; window.progHover=progHover; window.runBarHover=runBarHover; window.progAdd=progAdd; window.progDel=progDel; window.saveKneeCheck=saveKneeCheck; window.saveSymTest=saveSymTest; window.rgPrint=rgPrint; window.rgInit=rgInit; window.toggleWk=toggleWk; window.toggleLw=toggleLw;
+window.go=go; window.saveQuote=saveQuote; window.toggleDock=toggleDock; window.sendMsg=sendMsg; window.ackReminder=ackReminder; window.toggleHabit=toggleHabit; window.resolveGoal=resolveGoal; window.scanFortiorMail=scanFortiorMail; window.fitTab=fitTab; window.strSub=strSub; window.hlTab=hlTab; window.gutView=gutView; window.schedPhase=schedPhase; window.saveStrength=saveStrength; window.strVid=strVid; window.markEx=markEx; window.sessPick=sessPick; window.sessShift=sessShift; window.loadSessLog=loadSessLog; window.progHover=progHover; window.runBarHover=runBarHover; window.progAdd=progAdd; window.progDel=progDel; window.saveKneeCheck=saveKneeCheck; window.saveSymTest=saveSymTest; window.rgPrint=rgPrint; window.rgInit=rgInit; window.toggleWk=toggleWk; window.toggleLw=toggleLw;
 
 // ---- header: time-of-day greeting + live date/clock ------------------------
 function updateHeader(){

@@ -52,3 +52,12 @@ _Dated entries appended by the `physical-coach` subagent: plan given, how sessio
 - Plan: no ITB stretching (the band doesn't lengthen); foam roll TFL/glutes/outer quad only. Add hip-abductor strength (hip hike on a step, side plank with leg lift) to both legs. Keep cadence ~170 (it was 167 on 8 Dec, up from 163). Flat, non-cambered routes; switch loop direction each run; no downhills. Keep runs under the ~4 km onset, or put a walk break before it.
 - Strava: the 5 and 6 Dec "Inclined walk" sessions are logged as Run (5.2 km each). Ask the athlete to change them to Walk, or they inflate run stats.
 - Strava 8 Dec run: 4.57 km in 31:52 (6:58/km), cadence 167.
+
+## 2026-12-15: Week 3 run 1, left knee 1/10, right knee 3/10
+- Strava "Recovery Run" (Knee Management 1/3): 6.00 km in 44:05, continuous (no walk breaks), 7:19/km. HR avg 141, km 6 146, max 155. Cadence 166. About 5 laps of a ~1 km loop in King Edward VII Park, with a short drop and climb each lap (43 m gain).
+- Plan was a run-walk of 4 × (8 min / 1 min), about 36 min and 5 km. The athlete ran 44 min continuous, so about 8 min and 1 km more than planned, and past the right knee's ~4 km onset.
+- Pain: LEFT knee 1/10 (down from 3–4/10 on 2 Dec, good progress). RIGHT knee 3/10, the top of the pain rule.
+- Likely right-knee drivers: distance past 4 km, the same loop in the same direction ×5 with a downhill each lap, and HR creeping above 140 late on.
+- 12 Dec run (likely treadmill, 0 m gain): 5.45 km in 29:53 at 5:29/km, HR 143–145 (Z3). Too quick for an easy run.
+- Advice: 24-h check tomorrow (stairs, outer-knee tenderness). Thu: if right ≤2/10 and no worse, run 30 min continuous, flat, reverse the loop direction, stop at 4 km or when the right knee hits 2/10. If worse, swap Thu for elliptical. Keep HR under 140 and cadence at ~170.
+- Programme: side-lying hip abduction removed from Home A (the side plank with leg lift covers it). Gym B keeps the step-up (athlete's call).

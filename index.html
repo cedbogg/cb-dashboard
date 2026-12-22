@@ -1995,7 +1995,7 @@ const STR_A=[
   ['Knee priority'],
   ['Wall sit (isometric)','4×30–45s','Knee','wall sit exercise','P1 ~60–80°. P2 DB on lap. P3 single-leg holds (the monthly left-vs-right test).','a-wallsit'],
   ['Goblet squat → box','3×10 → 4×6','Knee','goblet box squat tempo','Sit to a box at pain-free depth, 3-sec lower, upright torso.','a-goblet'],
-  ['Leg extension — inner range','3×12','Knee','terminal knee extension leg extension','Last ~30° only early; P3 full pain-free range, heavier.','a-legext'],
+  ['Single-leg extension — inner range','3×12/leg','Knee','single leg extension machine','One leg at a time, same weight both legs, left first — log the weight per leg. Last ~30° only early; P3 full pain-free range, heavier. The left should match the right’s reps.','a-legext-sl'],
   ['Hip hike (pelvic drop)','3×15/leg','Glute','hip hike pelvic drop step glute medius','On a step, free hip drops then lifts level using the standing hip only. Both legs — glute med for the right knee’s outer pain and the left knee. Hold a DB once 15 is easy.','g-hiphike'],
   ['Strength'],
   ['Back squat','4×6–8','Knee','barbell back squat form','Full pain-free depth, controlled tempo; add load per the knee governor.','a-squat'],
@@ -2182,7 +2182,7 @@ const _VID={
   'Banded side-step (monster walk)':'0Tka2izzjYc','Banded lateral walk':'pzQ2M_iY0D8',
   'Glute bridge — ball squeeze / single-leg':'PNU8U6nB6Hs','Single-leg balance':'PijFGN0S7p4',
   'Wall sit (isometric)':'JaZNYM3zAP0','Wall sit':'JaZNYM3zAP0','Goblet squat → box':'MWHIs0zxkCU',
-  'Leg extension — inner range':'xAUvXdHu1sI','Hip hike (pelvic drop)':'0zjIoNWo6XI',
+  'Single-leg extension — inner range':'xAUvXdHu1sI','Hip hike (pelvic drop)':'0zjIoNWo6XI',
   'Back squat':'QLbMsabhBqY','Hip thrust':'pBH7pKHn-dI','Bench press':'CCz1_8Xoioo',
   'Chest-supported DB row':'h2Xafysr43E','Side plank + top-leg lift':'1JUIygPZ47s','Pallof press':'LA6Uc5yIV1c',
   'Farmer’s carry':'7mzKcADa46c','Deadlift':'cclUh49qOww','Eccentric step-down':'KVrReQL7R9o',
@@ -2357,10 +2357,10 @@ function renderMobility(){
 // no legend — the tile names it. The line starts once a lift has two dated saves.
 const _LIFT_LISTS=()=>[HOME_A,HOME_B,STR_A,STR_B];
 // Unit per log key (default kg). Holds log seconds; the knee check logs cm and 0–10 scores.
-const _UNIT={'h-wallsit':'s','h-balance':'s','k-flex':'cm','k-stairs':'/10','k-run1':'/10','k-swell':''};
+const _UNIT={'a-legext-sl':'kg/leg','h-wallsit':'s','h-balance':'s','k-flex':'cm','k-stairs':'/10','k-run1':'/10','k-swell':''};
 const _unit=k=>k in _UNIT? _UNIT[k] : 'kg';
 const _fmt=(k,w)=> k==='k-swell'? (w?'Yes':'No') : (+(+w).toFixed(1))+(_unit(k)? (_unit(k).startsWith('/')?'':' ')+_unit(k) : '');
-const _OLD_LIFTS={'h-split':'Split squat (old home)','h-pull':'Pull-ups, assisted (old home)'};
+const _OLD_LIFTS={'a-legext':'Leg extension, both legs (old)','h-split':'Split squat (old home)','h-pull':'Pull-ups, assisted (old home)'};
 function _liftName(k){ for(const L of _LIFT_LISTS()){ const r=L.find(x=>x[5]===k); if(r) return r[0]; } const m=KNEE_CHECK.find(x=>x.k===k); return m? m.name : _OLD_LIFTS[k]||k; }
 function _liftOrder(k){ let i=0; for(const L of _LIFT_LISTS()) for(const r of L){ if(r[5]===k) return i; i++; } return 1e4; }
 const _pDate=d=>new Date(d+'T00:00:00').toLocaleDateString('en-GB',{day:'numeric',month:'short'});

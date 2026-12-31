@@ -61,3 +61,9 @@ _Dated entries appended by the `physical-coach` subagent: plan given, how sessio
 - 12 Dec run (likely treadmill, 0 m gain): 5.45 km in 29:53 at 5:29/km, HR 143–145 (Z3). Too quick for an easy run.
 - Advice: 24-h check tomorrow (stairs, outer-knee tenderness). Thu: if right ≤2/10 and no worse, run 30 min continuous, flat, reverse the loop direction, stop at 4 km or when the right knee hits 2/10. If worse, swap Thu for elliptical. Keep HR under 140 and cadence at ~170.
 - Programme: side-lying hip abduction removed from Home A (the side plank with leg lift covers it). Gym B keeps the step-up (athlete's call).
+
+## 2026-12-31: Garmin connected; R2 readiness check
+- Garmin MCP connected (see profile "Garmin readiness"). HRV last 7 nights 30/37/41/39/36/42/35 (mean 37 vs 41.6 the week before), status BALANCED. Christmas night: HRV 30, 5h32 sleep. Today: HRV 35, RHR 58, sleep score 67 → AMBER.
+- R2 so far: Mon 6.3 km (HR 141), Tue Strength, Wed 6.0 km + strides (HR 145). Easy HR runs ~141–145 at ~7:00/km, above the old <140 cap; cap moved to avg ≤145.
+- Advice: Thu Strength B at normal loads but stop 2–3 reps short; Fri easy 5 only if Fri morning is GREEN/AMBER after NYE, else elliptical 30–40 min; Sun LR 11 if HRV ≥35 and RHR ≤57 Sat/Sun, else 8–9 km.
+- R1 Strava/Garmin: 19.8 km, 3 runs, knee notes 1–2/10.

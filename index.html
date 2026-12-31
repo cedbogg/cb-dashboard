@@ -331,6 +331,7 @@
   .rchart svg{display:block;width:100%;height:auto;margin-top:6px;touch-action:pan-y}
   .rchart .pcap{font-family:var(--mono);font-size:.58rem;color:var(--faint);margin-top:3px;min-height:1.2em}
   .rkey td{font-size:.74rem}
+  .rnote{font-size:.66rem;line-height:1.45;color:var(--muted);margin-top:6px}
 
   /* agent dock */
   .ask{position:fixed;right:clamp(12px,3vw,28px);bottom:20px;width:min(380px,92vw);z-index:60;background:var(--panel);border:1px solid var(--line);border-radius:16px;overflow:hidden;box-shadow:0 20px 60px rgba(0,0,0,.55);transition:.2s}
@@ -681,6 +682,7 @@
     <div class="sub">Fitness</div><div class="subd" id="fitsub">London Marathon 2027</div>
     <div style="display:flex;gap:8px;flex-wrap:wrap;margin:2px 0 14px">
       <button id="tab-running" onclick="fitTab('running')" style="font-family:var(--mono);font-size:.68rem;text-transform:uppercase;letter-spacing:1px;padding:7px 13px;border-radius:8px;border:1px solid var(--line);background:var(--accent);color:var(--ink);cursor:pointer">Running</button>
+      <button id="tab-readiness" onclick="fitTab('readiness')" style="font-family:var(--mono);font-size:.68rem;text-transform:uppercase;letter-spacing:1px;padding:7px 13px;border-radius:8px;border:1px solid var(--line);background:var(--panel);color:var(--muted);cursor:pointer">Readiness</button>
       <button id="tab-raceguide" onclick="fitTab('raceguide')" style="font-family:var(--mono);font-size:.68rem;text-transform:uppercase;letter-spacing:1px;padding:7px 13px;border-radius:8px;border:1px solid var(--line);background:var(--panel);color:var(--muted);cursor:pointer">Race guide</button>
       <button id="tab-strength" onclick="fitTab('strength')" style="font-family:var(--mono);font-size:.68rem;text-transform:uppercase;letter-spacing:1px;padding:7px 13px;border-radius:8px;border:1px solid var(--line);background:var(--panel);color:var(--muted);cursor:pointer">Strength (Gym)</button>
       <button id="tab-home" onclick="fitTab('home')" style="font-family:var(--mono);font-size:.68rem;text-transform:uppercase;letter-spacing:1px;padding:7px 13px;border-radius:8px;border:1px solid var(--line);background:var(--panel);color:var(--muted);cursor:pointer">Strength (Home)</button>
@@ -690,12 +692,13 @@
 
     <div id="fit-running">
       <div class="sec-ey">Heart-rate targets · per session</div>
-      <div class="panel hrt"><div class="hrt-sub">Provisional · confirmed by the lactate test on 19 Nov</div><div class="hrt-row hrt-h"><div>Session</div><div class="hrt-t">Target</div><div class="hrt-c">Ceiling</div></div><div class="hrt-row" style="--c:#2f9e5f"><div class="hrt-n"><b>Rec</b><span>recovery</span></div><div class="hrt-t">126–129</div><div class="hrt-c">130</div></div><div class="hrt-row" style="--c:#4a90d9"><div class="hrt-n"><b>GA</b><span>general aerobic</span></div><div class="hrt-t">135–138</div><div class="hrt-c">140</div></div><div class="hrt-row" style="--c:#c9a227"><div class="hrt-n"><b>ML / LR</b><span>first two-thirds</span></div><div class="hrt-t">137–140</div><div class="hrt-c">142</div></div><div class="hrt-row" style="--c:#c9a227"><div class="hrt-n"><b>ML / LR</b><span>last third</span></div><div class="hrt-t">141–144</div><div class="hrt-c">146</div></div><div class="hrt-row" style="--c:#d4802a"><div class="hrt-n"><b>MP</b><span>marathon pace</span></div><div class="hrt-t">149–152</div><div class="hrt-c">154</div></div><div class="hrt-row" style="--c:#c0392b"><div class="hrt-n"><b>LT</b><span>threshold tempo</span></div><div class="hrt-t">159–162</div><div class="hrt-c">164</div></div><div class="hrt-row" style="--c:#c0392b"><div class="hrt-n"><b>VO2max</b><span>intervals · 5K pace</span></div><div class="hrt-t">165–168<small>by rep end</small></div><div class="hrt-c">pace</div></div><div class="hrt-note">Easy days: HR rules — stay under the ceiling even if the pace drops. MP and LT: lead with pace or power, HR is the guardrail. VO2max: pace only. +3–5 bpm drift after 90 min on long runs is normal.</div></div>
+      <div class="panel hrt"><div class="hrt-sub">Updated 31 Dec from Garmin easy-run HR · reset by the 31 Jan 5K and lactate test #3 (23 Feb)</div><div class="hrt-row hrt-h"><div>Session</div><div class="hrt-t">Target</div><div class="hrt-c">Ceiling</div></div><div class="hrt-row" style="--c:#2f9e5f"><div class="hrt-n"><b>Rec</b><span>recovery</span></div><div class="hrt-t">130–135</div><div class="hrt-c">138</div></div><div class="hrt-row" style="--c:#4a90d9"><div class="hrt-n"><b>GA</b><span>general aerobic</span></div><div class="hrt-t">140–145</div><div class="hrt-c">150</div></div><div class="hrt-row" style="--c:#c9a227"><div class="hrt-n"><b>ML / LR</b><span>first two-thirds</span></div><div class="hrt-t">140–145</div><div class="hrt-c">148</div></div><div class="hrt-row" style="--c:#c9a227"><div class="hrt-n"><b>ML / LR</b><span>last third</span></div><div class="hrt-t">145–148</div><div class="hrt-c">150</div></div><div class="hrt-row" style="--c:#d4802a"><div class="hrt-n"><b>MP</b><span>marathon pace</span></div><div class="hrt-t">149–152</div><div class="hrt-c">154</div></div><div class="hrt-row" style="--c:#c0392b"><div class="hrt-n"><b>LT</b><span>threshold tempo</span></div><div class="hrt-t">159–162</div><div class="hrt-c">164</div></div><div class="hrt-row" style="--c:#c0392b"><div class="hrt-n"><b>VO2max</b><span>intervals · 5K pace</span></div><div class="hrt-t">165–168<small>by rep end</small></div><div class="hrt-c">pace</div></div><div class="hrt-note">Easy days: HR rules — stay under the ceiling even if the pace drops. MP and LT: lead with pace or power, HR is the guardrail. VO2max: pace only. +3–5 bpm drift after 90 min on long runs is normal.</div></div>
       <div class="tiles">
         <div class="tile"><div class="lab">This week</div><div class="big" id="ldnWk">—</div><div class="chg flat" id="ldnWkSub">—</div></div>
         <div class="tile"><div class="lab">Weeks to race</div><div class="big" id="ldnWtr">—</div><div class="chg flat">Sun 25 Apr 2027</div></div>
         <div class="tile"><div class="lab">Next checkpoint</div><div class="big" id="ldnNext" style="font-size:1.05rem">—</div><div class="chg flat" id="ldnNextSub">—</div></div>
         <div class="tile"><div class="lab">Target</div><div class="big" style="font-size:1.05rem">Set 31 Jan</div><div class="chg flat">5K trial → MP · half 21 Mar confirms</div></div>
+        <div class="tile" onclick="fitTab('readiness')" style="cursor:pointer"><div class="lab">Readiness today</div><div class="big" id="rdyTile" style="font-size:1.05rem">—</div><div class="chg flat" id="rdyTileSub">Garmin</div></div>
         <div class="tile"><div class="lab">Plan total</div><div class="big" id="ldnTot" style="font-size:1.05rem">—</div><div class="chg flat" id="ldnTotSub">—</div></div>
       </div>
       <div class="sec-ey">London plan · bridge → rebuild R1–R6 → Pfitzinger 12/55 · <a id="ldnPlanLink" href="https://www.notion.so/40d24172c70b8170a09ac325e3307fa6" target="_blank" rel="noopener" style="color:var(--accent);text-decoration:none">open in Notion ↗</a></div>
@@ -873,6 +876,10 @@
       <div class="panel" id="mobRules"></div>
     </div>
 
+    <div id="fit-readiness" style="display:none">
+      <div class="subd" style="margin-bottom:14px">Garmin · overnight HRV, resting HR and sleep, plus training status, threshold and race predictions · hover or tap a chart for the detail</div>
+      <div id="rdyBox"><div class="s">Loading…</div></div>
+    </div>
     <div id="fit-progress" style="display:none">
       <div class="subd" style="margin-bottom:14px">Running from Strava · every weight you save, over time · hover or tap a chart for the detail · tap a lift to see its log or add a past entry</div>
       <div class="sec-ey">Knee · weekly check (Monday morning, ~1 min)</div>
@@ -1682,6 +1689,7 @@ function ldnWeeks(){
 }
 function ldnCurrent(wks,today){ return wks.find(w=>+today>=+w.start&&+today<=+w.end)||null; }
 async function loadLondon(){
+  loadReadinessTile();
   const el=id=>document.getElementById(id);
   const today=_startOfDay(new Date());
   const wks=ldnWeeks();
@@ -1751,13 +1759,14 @@ async function loadLondon(){
 function toggleLw(i){ const el=document.getElementById('lwd-'+i), ch=document.getElementById('lwchev-'+i);
   if(el){ const show=el.style.display==='none'; el.style.display=show?'':'none'; if(ch) ch.textContent=show?'▾':'▸'; } }
 function fitTab(t){
-  ['running','raceguide','strength','home','mobility','progress'].forEach(k=>{
+  ['running','readiness','raceguide','strength','home','mobility','progress'].forEach(k=>{
     const pane=document.getElementById('fit-'+k), btn=document.getElementById('tab-'+k), on=(k===t);
     if(pane) pane.style.display=on?'':'none';
     if(btn){ btn.style.background=on?'var(--accent)':'var(--panel)'; btn.style.color=on?'var(--ink)':'var(--muted)'; }
   });
   if(t==='strength'||t==='home') loadStrength();
   if(t==='progress') loadProgress();
+  if(t==='readiness') loadReadiness();
   if(t==='mobility') renderMobility();
   if(t==='raceguide') rgInit();
 }
@@ -2575,6 +2584,283 @@ function progHover(ev,svg){
   cap.textContent = svg.dataset.unit==='km' ? `w/c ${_pDate(n[2])} · long run ${(+n[3]).toFixed(1)} km` : svg.dataset.u==='%' ? `${_pDate(n[2])} · left ${Math.round(n[3])}% of right` : `${_pDate(n[2])} · ${_fmt(svg.dataset.k,n[3])}`;
 }
 
+// ---- Fitness · Readiness (Garmin) -------------------------------------------
+// Nightly HRV / resting HR / sleep (garmin_daily), training status + race
+// predictions (garmin_snapshot) and Garmin's lactate-threshold estimates
+// (garmin_lt), synced by /api/garmin. Strava runs add easy-run efficiency.
+// Readiness rule (athlete profile, 31 Dec 2026):
+//   green  HRV ≥35, resting HR ≤57, sleep score ≥70  → train as planned
+//   amber  any of HRV 31–34, RHR 58–59, score <70, <6 h → easy as planned, quality −⅓
+//   red    HRV ≤30, RHR ≥60, UNBALANCED/LOW + 2 ambers, or 3 amber nights running
+const _hmDur=s=>`${Math.floor(s/3600)}h${String(Math.round(s%3600/60)).padStart(2,'0')}`;
+const _mmss=s=>{ s=Math.round(s); const h=Math.floor(s/3600), m=Math.floor(s%3600/60), r=s%60; return (h?h+':'+String(m).padStart(2,'0'):m)+':'+String(r).padStart(2,'0'); };
+const _RDY_C={green:'var(--ok)',amber:'var(--warn)',red:'var(--bad)'};
+const _RDY_L={green:'Green · train as planned',amber:'Amber · easy as planned, quality −⅓',red:'Red · swap the hard/long session'};
+function _rdyNight(n){
+  if(!n) return null;
+  const amb=[], red=[];
+  if(n.hrv!=null){ if(n.hrv<=30) red.push('HRV '+n.hrv); else if(n.hrv<35) amb.push('HRV '+n.hrv); }
+  if(n.rhr!=null){ if(n.rhr>=60) red.push('resting HR '+n.rhr); else if(n.rhr>57) amb.push('resting HR '+n.rhr); }
+  if(n.sleep_score!=null&&n.sleep_score<70) amb.push('sleep score '+n.sleep_score);
+  if(n.sleep_s!=null&&n.sleep_s<6*3600) amb.push('slept '+_hmDur(n.sleep_s));
+  if((n.hrv_status==='UNBALANCED'||n.hrv_status==='LOW')&&amb.length>=2) red.push('HRV '+n.hrv_status.toLowerCase()+' + '+amb.length+' flags');
+  return {c:red.length?'red':amb.length?'amber':'green', why:red.length?red:amb};
+}
+// Today's call: last night's colour, upgraded to red after 3 non-green nights running.
+function _rdyToday(rows){
+  const last=rows[rows.length-1]; if(!last) return null;
+  const r=_rdyNight(last), prev=rows.slice(-3).map(_rdyNight);
+  if(r.c==='amber' && prev.length===3 && prev.every(x=>x&&x.c!=='green')) return {c:'red',why:[...r.why,'3rd flagged night running'],day:last.day};
+  return {...r,day:last.day};
+}
+const _mean=a=>{ const v=a.filter(x=>x!=null); return v.length? v.reduce((s,x)=>s+x,0)/v.length : null; };
+const _sd=a=>{ const v=a.filter(x=>x!=null), m=_mean(v); return v.length>1? Math.sqrt(v.reduce((s,x)=>s+(x-m)**2,0)/(v.length-1)) : null; };
+const _addDays=(iso,n)=>{ const d=new Date(iso+'T12:00:00'); d.setDate(d.getDate()+n); return d.toISOString().slice(0,10); };
+const _RDY_PERIODS=[
+  {k:'now',  l:'Now · last 7 nights'},
+  {k:'post', l:'Post-NYC · 9 Nov – 20 Dec', a:'2026-11-09', b:'2026-12-20'},
+  {k:'peak', l:'Build peak · 15 Sep – 25 Oct', a:'2026-09-15', b:'2026-10-25'},
+  {k:'base', l:'Spring · Mar – May', a:'2026-03-01', b:'2026-05-31'},
+];
+const _STATUS_TXT=s=>s? s.replace(/_\d+$/,'').toLowerCase().replace(/_/g,' ').replace(/^./,c=>c.toUpperCase()) : '—';
+
+// Generic crosshair hover for the readiness line charts: data-pts = [[x,y,caption],…]
+function rdyHover(ev,svg){
+  const cap=svg.parentNode.querySelector('.pcap'), x=svg.querySelector('.px'), dot=svg.querySelector('.pdot');
+  if(!ev){ x.setAttribute('opacity',0); dot.setAttribute('opacity',0); cap.textContent=cap.dataset.def; return; }
+  const pts=JSON.parse(svg.dataset.pts), b=svg.getBoundingClientRect();
+  const px=(ev.clientX-b.left)/b.width*svg.viewBox.baseVal.width;
+  let n=pts[0]; for(const p of pts) if(Math.abs(p[0]-px)<Math.abs(n[0]-px)) n=p;
+  x.setAttribute('x1',n[0]); x.setAttribute('x2',n[0]); x.setAttribute('opacity',.6);
+  dot.setAttribute('cx',n[0]); dot.setAttribute('cy',n[1]); dot.setAttribute('opacity',n[1]==null?0:1);
+  cap.textContent=n[2];
+}
+function rdyBarHover(ev,svg){
+  const cap=svg.parentNode.querySelector('.pcap'), groups=svg.querySelectorAll('.rg'), pts=JSON.parse(svg.dataset.pts);
+  if(!ev){ groups.forEach(g=>g.setAttribute('opacity',1)); cap.textContent=cap.dataset.def; return; }
+  const b=svg.getBoundingClientRect(), px=(ev.clientX-b.left)/b.width*svg.viewBox.baseVal.width;
+  let k=0; pts.forEach((p,i)=>{ if(Math.abs(p[0]-px)<Math.abs(pts[k][0]-px)) k=i; });
+  groups.forEach((g,i)=>g.setAttribute('opacity',i===k?1:.35));
+  cap.textContent=pts[k][1];
+}
+// One daily series over a date axis: faint daily dots, a 7-night average line,
+// and an optional "your normal" band (60-night mean ± 1 SD before each night).
+function _rdyLine(rows,key,o){
+  const W=320,H=130,L=28,R=8,T=10,B=18, n=rows.length;
+  const vals=rows.map(r=>r[key]);
+  const roll=vals.map((_,i)=>{ const w=vals.slice(Math.max(0,i-6),i+1).filter(v=>v!=null); return w.length>=3? _mean(w) : null; });
+  const band=o.band? rows.map((r,i)=>{ const w=o.all.filter(x=>x.day<r.day && x.day>=_addDays(r.day,-60)).map(x=>x[key]).filter(v=>v!=null); if(w.length<14) return null; const m=_mean(w), s=_sd(w); return [m-s,m+s,m]; }) : [];
+  const nums=[...vals,...band.flatMap(b=>b?[b[0],b[1]]:[])].filter(v=>v!=null);
+  if(!nums.length) return `<div class="rchart"><div class="t">${o.title}</div><div class="s">No data yet</div></div>`;
+  let lo=Math.floor((Math.min(...nums)-2)/5)*5, hi=Math.ceil((Math.max(...nums)+2)/5)*5;
+  const X=i=> n===1? (L+W-R)/2 : L+i*(W-L-R)/(n-1), Y=v=>T+(H-T-B)*(1-(v-lo)/(hi-lo));
+  const mid=Math.round((lo+hi)/2);
+  const ticks=[lo,mid,hi].map(v=>`<line x1="${L}" x2="${W-R}" y1="${Y(v)}" y2="${Y(v)}" stroke="var(--line)" stroke-width="1"/><text x="${L-5}" y="${Y(v)+3}" text-anchor="end" font-size="8" fill="var(--faint)" font-family="var(--mono)">${v}</text>`).join('');
+  let bandPath='';
+  if(o.band){
+    let seg=[];
+    const flush=()=>{ if(seg.length>1) bandPath+=`<path d="M${seg.map(([i,b])=>X(i).toFixed(1)+' '+Y(b[1]).toFixed(1)).join(' L')} L${seg.slice().reverse().map(([i,b])=>X(i).toFixed(1)+' '+Y(b[0]).toFixed(1)).join(' L')} Z" fill="var(--muted)" opacity=".16"/>`; seg=[]; };
+    band.forEach((b,i)=>{ if(b) seg.push([i,b]); else flush(); }); flush();
+  }
+  const dots=vals.map((v,i)=>v==null?'':`<circle cx="${X(i).toFixed(1)}" cy="${Y(v).toFixed(1)}" r="1.8" fill="var(--muted)" opacity=".55"/>`).join('');
+  let line='', pen=false;
+  roll.forEach((v,i)=>{ if(v==null){ pen=false; return; } line+=(pen?'L':'M')+X(i).toFixed(1)+' '+Y(v).toFixed(1)+' '; pen=true; });
+  const months=rows.map((r,i)=>[i,r.day]).filter(([i,d],k)=>d.slice(8)==='01'||k===0).map(([i,d])=>`<text x="${X(i)}" y="${H-5}" text-anchor="${i===0?'start':'middle'}" font-size="8" fill="var(--faint)" font-family="var(--mono)">${_pDate(d)}</text>`).join('');
+  const li=roll.map((v,i)=>v==null?-1:i).filter(i=>i>=0).pop();
+  const end= li!=null? `<circle cx="${X(li)}" cy="${Y(roll[li])}" r="4" fill="var(--accent)" stroke="var(--panel)" stroke-width="2"/>` : '';
+  const pts=JSON.stringify(rows.map((r,i)=>{ const v=vals[i], b=band[i];
+    return [+X(i).toFixed(1), v==null?null:+Y(v).toFixed(1), `${_pDate(r.day)} · ${v==null?'no reading':o.fmt(v)}${roll[i]!=null?` · 7-night ${o.fmt(Math.round(roll[i]))}`:''}${b?` · your normal ${Math.round(b[0])}–${Math.round(b[1])}`:''}${o.extra?o.extra(r):''}`]; }));
+  return `<div class="rchart"><div class="t">${o.title}</div>`+
+    `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="${esc(o.title)}" data-pts='${pts.replace(/'/g,'&#39;')}' onpointermove="rdyHover(event,this)" onpointerleave="rdyHover(null,this)">`+
+      ticks+bandPath+dots+`<path d="${line}" fill="none" stroke="var(--accent)" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>`+end+months+
+      `<line class="px" x1="0" y1="${T}" x2="0" y2="${H-B}" stroke="var(--muted)" stroke-width="1" opacity="0"/>`+
+      `<circle class="pdot" r="4" fill="var(--accent)" stroke="var(--panel)" stroke-width="2" opacity="0"/>`+
+      `<rect x="0" y="0" width="${W}" height="${H}" fill="transparent"/></svg>`+
+    `<div class="pcap" data-def="${esc(o.cap)}">${esc(o.cap)}</div></div>`;
+}
+// Sleep stages per night, stacked (deep · REM · light), 2px gaps between segments.
+const _SLEEP_SEG=[['deep_s','Deep','#338ced'],['rem_s','REM','#e76624'],['light_s','Light','#00a888']];
+function _rdySleep(rows){
+  const W=320,H=130,L=28,R=6,T=10,B=18, n=rows.length, cw=(W-L-R)/n, bw=Math.min(cw-2,12);
+  const top=Math.max(10,Math.ceil(Math.max(...rows.map(r=>(r.sleep_s||0)/3600))));
+  const Y=h=>T+(H-T-B)*(1-h/top);
+  const ticks=[0,Math.round(top/2),top].map(v=>`<line x1="${L}" x2="${W-R}" y1="${Y(v)}" y2="${Y(v)}" stroke="var(--line)" stroke-width="1"/><text x="${L-5}" y="${Y(v)+3}" text-anchor="end" font-size="8" fill="var(--faint)" font-family="var(--mono)">${v}h</text>`).join('')+
+    `<line x1="${L}" x2="${W-R}" y1="${Y(7)}" y2="${Y(7)}" stroke="var(--muted)" stroke-width="1" stroke-dasharray="3 3" opacity=".7"/><text x="${W-R}" y="${Y(7)-3}" text-anchor="end" font-size="7" fill="var(--faint)" font-family="var(--mono)">7h</text>`;
+  const bars=rows.map((r,i)=>{
+    const x=L+i*cw+(cw-bw)/2; let acc=0, out='';
+    const segs=_SLEEP_SEG.filter(([k])=>r[k]>0);
+    segs.forEach(([k,,c],j)=>{ const h0=acc, h1=acc+r[k]/3600; acc=h1;
+      const y1=Y(h1), y0=Y(h0)-(j?2:0), hh=Math.max(0,y0-y1); if(hh<=0) return;
+      const isTop=j===segs.length-1, rr=isTop?Math.min(3,hh/2,bw/2):0;
+      out+= isTop? `<path d="M${x} ${y0} V${y1+rr} Q${x} ${y1} ${x+rr} ${y1} H${x+bw-rr} Q${x+bw} ${y1} ${x+bw} ${y1+rr} V${y0} Z" fill="${c}"/>` : `<rect x="${x}" y="${y1}" width="${bw}" height="${hh}" fill="${c}"/>`; });
+    return `<g class="rg">${out}</g>`+((n-1-i)%7===0?`<text x="${x+bw/2}" y="${H-5}" text-anchor="middle" font-size="8" fill="var(--faint)" font-family="var(--mono)">${_pDate(r.day)}</text>`:'');
+  }).join('');
+  const pts=JSON.stringify(rows.map((r,i)=>[+(L+i*cw+cw/2).toFixed(1), r.sleep_s? `${_pDate(r.day)} · ${_hmDur(r.sleep_s)} · deep ${Math.round(r.deep_s/60)} min · REM ${Math.round(r.rem_s/60)} min · light ${_hmDur(r.light_s)}${r.sleep_score!=null?' · score '+r.sleep_score:''}` : `${_pDate(r.day)} · no sleep recorded`]));
+  const avg=_mean(rows.map(r=>r.sleep_s)), cap=`Average ${avg?_hmDur(avg):'—'} a night · dashed line = 7 h`;
+  const legend=`<div style="display:flex;gap:12px;margin-top:4px">`+_SLEEP_SEG.map(([,l,c])=>`<span style="font-family:var(--mono);font-size:.58rem;color:var(--muted)"><span style="display:inline-block;width:8px;height:8px;border-radius:2px;background:${c};margin-right:4px"></span>${l}</span>`).join('')+`</div>`;
+  return `<div class="rchart"><div class="t">Sleep · last ${n} nights</div>${legend}`+
+    `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Sleep per night: ${rows.map(r=>_pDate(r.day)+' '+(r.sleep_s?_hmDur(r.sleep_s):'none')).join(', ')}" data-pts='${pts.replace(/'/g,'&#39;')}' onpointermove="rdyBarHover(event,this)" onpointerleave="rdyBarHover(null,this)">${ticks}${bars}<rect x="0" y="0" width="${W}" height="${H}" fill="transparent"/></svg>`+
+    `<div class="pcap" data-def="${esc(cap)}">${esc(cap)}</div></div>`;
+}
+// Garmin's lactate-threshold pace over time (faster = higher).
+function _rdyLt(lt){
+  if(!lt.length) return '';
+  const W=320,H=110,L=34,R=34,T=12,B=16;
+  const t=lt.map(p=>+new Date(p.day+'T12:00:00')), t0=t[0], t1=Math.max(t[t.length-1],t0+86400000);
+  const ps=lt.map(p=>+p.pace_s), lo=Math.floor((Math.min(...ps)-5)/10)*10, hi=Math.ceil((Math.max(...ps)+5)/10)*10;
+  const X=i=>L+(t[i]-t0)/(t1-t0)*(W-L-R), Y=v=>T+(H-T-B)*((v-lo)/(hi-lo));
+  const pace=s=>_mmss(s)+'/km';
+  const ticks=[lo,Math.round((lo+hi)/2),hi].map(v=>`<line x1="${L}" x2="${W-R}" y1="${Y(v)}" y2="${Y(v)}" stroke="var(--line)" stroke-width="1"/><text x="${L-5}" y="${Y(v)+3}" text-anchor="end" font-size="8" fill="var(--faint)" font-family="var(--mono)">${_mmss(v)}</text>`).join('');
+  const xy=lt.map((p,i)=>[+X(i).toFixed(1),+Y(p.pace_s).toFixed(1)]);
+  const line=xy.map((q,i)=>(i?'L':'M')+q[0]+' '+q[1]).join(' ');
+  const last=lt[lt.length-1], [ex,ey]=xy[xy.length-1];
+  const best=lt.reduce((a,p)=>p.pace_s<a.pace_s?p:a,lt[0]);
+  const age=Math.round((Date.now()-new Date(last.day+'T12:00:00'))/86400000);
+  const cap=`Last detected ${_pDate(last.day)} (${age} days ago) · best ${pace(best.pace_s)} on ${_pDate(best.day)}`;
+  const pts=JSON.stringify(xy.map((q,i)=>[q[0],q[1],`${_pDate(lt[i].day)} · threshold ${pace(lt[i].pace_s)} at ${lt[i].lthr} bpm`]));
+  return `<div class="rchart"><div class="t">Lactate threshold pace (Garmin estimate) · faster is higher</div>`+
+    `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Garmin lactate threshold pace: ${lt.map(p=>_pDate(p.day)+' '+pace(p.pace_s)).join(', ')}" data-pts='${pts}' onpointermove="rdyHover(event,this)" onpointerleave="rdyHover(null,this)">`+
+      ticks+`<path d="${line}" fill="none" stroke="var(--accent)" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>`+
+      xy.map(q=>`<circle cx="${q[0]}" cy="${q[1]}" r="2.5" fill="var(--accent)"/>`).join('')+
+      `<circle cx="${ex}" cy="${ey}" r="4" fill="var(--accent)" stroke="var(--panel)" stroke-width="2"/><text x="${ex+7}" y="${ey+3}" font-size="9" fill="var(--text)" font-family="var(--mono)">${_mmss(last.pace_s)}</text>`+
+      `<text x="${L}" y="${H-4}" font-size="8" fill="var(--faint)" font-family="var(--mono)">${_pDate(lt[0].day)}</text><text x="${W-R}" y="${H-4}" text-anchor="end" font-size="8" fill="var(--faint)" font-family="var(--mono)">${_pDate(last.day)}</text>`+
+      `<line class="px" x1="0" y1="${T}" x2="0" y2="${H-B}" stroke="var(--muted)" stroke-width="1" opacity="0"/>`+
+      `<circle class="pdot" r="4" fill="var(--accent)" stroke="var(--panel)" stroke-width="2" opacity="0"/>`+
+      `<rect x="0" y="0" width="${W}" height="${H}" fill="transparent"/></svg>`+
+    `<div class="pcap" data-def="${esc(cap)}">${esc(cap)}</div>`+
+    `<div class="rnote">Garmin only updates this after a hard, sustained effort, so it stays frozen through the easy rebuild. Expect a fresh reading after the R5 tempo or the 31 Jan 5K. Its 177 bpm / 4:43 reading from NYC day is faster than its own 5K prediction, so treat the level loosely and watch the trend.</div></div>`;
+}
+// Easy-run efficiency: metres covered per heartbeat on steady runs (Strava),
+// shown as the pace that efficiency gives at 145 bpm (the easy cap).
+const _EF_HR=145;
+const _efPace=ef=>1000/(ef*_EF_HR)*60; // s/km at 145 bpm
+function _rdyEff(runs){
+  { const e=runs.map(r=>r.ef).sort((a,c)=>a-c), q1=e[Math.floor(e.length*.25)], q3=e[Math.floor(e.length*.75)], k=1.5*(q3-q1); runs=runs.filter(r=>r.ef>=q1-k&&r.ef<=q3+k); }
+  if(runs.length<3) return `<div class="rchart"><div class="t">Easy-run efficiency</div><div class="s">Needs Strava runs with heart rate. They sync next time the Fitness screen loads.</div></div>`;
+  const W=320,H=120,L=34,R=34,T=12,B=16;
+  const t=runs.map(r=>+new Date(r.local_date+'T12:00:00')), t0=t[0], t1=t[t.length-1];
+  const ps=runs.map(r=>_efPace(r.ef));
+  const roll=runs.map((_,i)=>_mean(runs.slice(Math.max(0,i-4),i+1).map(r=>r.ef)));
+  const rp=roll.map(_efPace), all=[...ps,...rp];
+  const lo=Math.floor((Math.min(...all)-5)/15)*15, hi=Math.ceil((Math.max(...all)+5)/15)*15;
+  const X=i=>L+(t1===t0?0.5:(t[i]-t0)/(t1-t0))*(W-L-R), Y=v=>T+(H-T-B)*((v-lo)/(hi-lo));
+  const ticks=[lo,Math.round((lo+hi)/30)*15,hi].map(v=>`<line x1="${L}" x2="${W-R}" y1="${Y(v)}" y2="${Y(v)}" stroke="var(--line)" stroke-width="1"/><text x="${L-5}" y="${Y(v)+3}" text-anchor="end" font-size="8" fill="var(--faint)" font-family="var(--mono)">${_mmss(v)}</text>`).join('');
+  const dots=ps.map((p,i)=>`<circle cx="${X(i).toFixed(1)}" cy="${Y(p).toFixed(1)}" r="2" fill="var(--muted)" opacity=".6"/>`).join('');
+  const line=rp.map((p,i)=>(i?'L':'M')+X(i).toFixed(1)+' '+Y(p).toFixed(1)).join(' ');
+  const ex=X(runs.length-1), ey=Y(rp[rp.length-1]);
+  const pts=JSON.stringify(runs.map((r,i)=>[+X(i).toFixed(1),+Y(ps[i]).toFixed(1),`${_pDate(r.local_date)} · ${(r.distance_m/1000).toFixed(1)} km at ${_pace(r.moving_time_s,r.distance_m/1000)}, ${Math.round(r.avg_hr)} bpm → ${_mmss(ps[i])}/km at ${_EF_HR} · 5-run avg ${_mmss(rp[i])}`]));
+  const cap=`Now ${_mmss(rp[rp.length-1])}/km at ${_EF_HR} bpm (5-run average)`;
+  return `<div class="rchart"><div class="t">Easy-run efficiency · estimated pace at ${_EF_HR} bpm · faster is higher</div>`+
+    `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Estimated easy pace at ${_EF_HR} bpm per run" data-pts='${pts}' onpointermove="rdyHover(event,this)" onpointerleave="rdyHover(null,this)">`+
+      ticks+dots+`<path d="${line}" fill="none" stroke="var(--accent)" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>`+
+      `<circle cx="${ex}" cy="${ey}" r="4" fill="var(--accent)" stroke="var(--panel)" stroke-width="2"/><text x="${ex+7}" y="${ey+3}" font-size="9" fill="var(--text)" font-family="var(--mono)">${_mmss(rp[rp.length-1])}</text>`+
+      `<text x="${L}" y="${H-4}" font-size="8" fill="var(--faint)" font-family="var(--mono)">${_pDate(runs[0].local_date)}</text><text x="${W-R}" y="${H-4}" text-anchor="end" font-size="8" fill="var(--faint)" font-family="var(--mono)">${_pDate(runs[runs.length-1].local_date)}</text>`+
+      `<line class="px" x1="0" y1="${T}" x2="0" y2="${H-B}" stroke="var(--muted)" stroke-width="1" opacity="0"/>`+
+      `<circle class="pdot" r="4" fill="var(--accent)" stroke="var(--panel)" stroke-width="2" opacity="0"/>`+
+      `<rect x="0" y="0" width="${W}" height="${H}" fill="transparent"/></svg>`+
+    `<div class="pcap" data-def="${esc(cap)}">${esc(cap)}</div>`+
+    `<div class="rnote">Steady runs only (3–25 km, average HR 120–158). Speed ÷ heart rate, scaled to ${_EF_HR} bpm. This moves every week, unlike the threshold estimate, so it's the best gauge of aerobic fitness coming back. Treadmill and hilly runs add noise.</div></div>`;
+}
+let _garminRefreshed=false;
+async function refreshGarmin(after){
+  if(_garminRefreshed) return; _garminRefreshed=true;
+  try{
+    const sb=await getClient(); const {data:{session}}=await sb.auth.getSession();
+    const r=await fetch('/api/garmin',{method:'POST',headers:{'Authorization':'Bearer '+(session?.access_token||'')}});
+    if(r.ok && after) after();
+  }catch(e){}
+}
+async function _rdyData(sb){
+  const since=_addDays(_iso(new Date()),-400);
+  const [d,s,l,a]=await Promise.all([
+    sb.from('garmin_daily').select('day,hrv,hrv_status,rhr,sleep_s,deep_s,rem_s,light_s,awake_s,sleep_score,bb_change').gte('day',since).order('day',{ascending:true}),
+    sb.from('garmin_snapshot').select('*').order('day',{ascending:true}),
+    sb.from('garmin_lt').select('day,lthr,pace_s').order('day',{ascending:true}),
+    sb.from('strava_activities').select('local_date,sport_type,distance_m,moving_time_s,avg_hr').order('local_date',{ascending:true})
+  ]);
+  return {daily:d.data||[], snaps:s.data||[], lt:l.data||[], acts:a.data||[], error:d.error||s.error||l.error};
+}
+// Running tab tile: today's colour at a glance.
+async function loadReadinessTile(){
+  const v=document.getElementById('rdyTile'), sub=document.getElementById('rdyTileSub'); if(!v) return;
+  let sb; try{ sb=await getClient(); }catch(e){ return; }
+  const {data}=await sb.from('garmin_daily').select('day,hrv,hrv_status,rhr,sleep_s,sleep_score').order('day',{ascending:false}).limit(3);
+  const rows=(data||[]).reverse(), r=_rdyToday(rows);
+  if(!r){ v.textContent='—'; sub.textContent='no Garmin data yet'; return; }
+  const last=rows[rows.length-1];
+  v.innerHTML=`<span style="color:${_RDY_C[r.c]}">●</span> ${r.c[0].toUpperCase()+r.c.slice(1)}`;
+  sub.textContent=`${_pDate(last.day)} · HRV ${last.hrv??'—'} · RHR ${last.rhr??'—'}${r.why.length?' · '+r.why.join(', '):''}`;
+  refreshGarmin(loadReadinessTile);
+}
+async function loadReadiness(){
+  const box=document.getElementById('rdyBox'); if(!box) return;
+  let sb; try{ sb=await getClient(); }catch(e){ box.innerHTML='<div class="s">Not signed in.</div>'; return; }
+  const {daily,snaps,lt,acts,error}=await _rdyData(sb);
+  refreshGarmin(loadReadiness);
+  if(error){ box.innerHTML=`<div class="s">Couldn’t load Garmin data — ${esc(error.message||'try again')}</div>`; return; }
+  if(!daily.length){ box.innerHTML='<div class="s">No Garmin data yet.</div>'; return; }
+  const today=_rdyToday(daily), last=daily[daily.length-1], wk=daily.slice(-7);
+  const base=daily.filter(r=>r.day<_addDays(last.day,-6) && r.day>=_addDays(last.day,-66));
+  const bH=_mean(base.map(r=>r.hrv)), bR=_mean(base.map(r=>r.rhr));
+  const snap=snaps[snaps.length-1]||{};
+  const stat=(l,v,u,d,col)=>`<div class="rstat"><div class="l">${l}</div><div class="v"${col?` style="color:${col}"`:''}>${v}${u?`<small>${u}</small>`:''}</div><div class="d">${d}</div></div>`;
+  const dlt=(v,b,lowGood)=>{ if(v==null||b==null) return ''; const d=Math.round(v-b); if(!d) return 'at your normal'; const good=lowGood? d<0 : d>0; return `<span style="color:${good?'var(--ok)':'var(--warn)'}">${d>0?'▲':'▼'}</span> ${d>0?'+':''}${d} vs 60-night normal`; };
+  const acwr=snap.acwr!=null? (+snap.acwr).toFixed(1) : '—';
+  const acwrTxt=snap.acwr==null?'' : snap.acwr<0.8?'low: room to build' : snap.acwr<=1.3?'in the sweet spot' : snap.acwr<=1.5?'high: watch it' : 'very high: back off';
+  let html=`<div class="panel" style="border-left:4px solid ${_RDY_C[today.c]};margin-bottom:10px;padding:12px 14px">`+
+      `<div style="font-family:var(--mono);font-size:.56rem;letter-spacing:.8px;text-transform:uppercase;color:var(--faint)">Today · from the night of ${_pDate(last.day)}</div>`+
+      `<div style="font-size:1.05rem;margin-top:4px"><span style="color:${_RDY_C[today.c]}">●</span> ${_RDY_L[today.c]}</div>`+
+      `<div class="rnote" style="font-size:.74rem">${today.why.length? 'Flags: '+esc(today.why.join(' · ')) : 'No flags: HRV, resting HR and sleep all in range.'}</div></div>`+
+    `<div class="rstats">`+
+      stat('HRV last night', last.hrv??'—', 'ms', `7-night ${Math.round(_mean(wk.map(r=>r.hrv)))||'—'} · ${dlt(_mean(wk.map(r=>r.hrv)),bH,false)}`)+
+      stat('Resting HR', last.rhr??'—', 'bpm', `7-night ${Math.round(_mean(wk.map(r=>r.rhr)))||'—'} · ${dlt(_mean(wk.map(r=>r.rhr)),bR,true)}`)+
+      stat('Sleep', last.sleep_s?_hmDur(last.sleep_s):'—', '', `score ${last.sleep_score??'—'} · 7-night ${_hmDur(_mean(wk.map(r=>r.sleep_s))||0)}`)+
+      stat('Training status', _STATUS_TXT(snap.training_status), '', snap.day?`Garmin · ${_pDate(snap.day)}`:'')+
+      stat('Load ratio (7d ÷ 28d)', acwr, '', acwrTxt)+
+      stat('HRV status', (last.hrv_status||'—').toLowerCase().replace(/^./,c=>c.toUpperCase()), '', 'Garmin’s own baseline')+
+    `</div>`;
+  const last90=[]; for(let i=89;i>=0;i--){ const d=_addDays(last.day,-i); last90.push(daily.find(r=>r.day===d)||{day:d}); }
+  html+=_rdyLine(last90,'hrv',{title:'Overnight HRV · last 90 nights (ms) · higher is better',band:true,all:daily,fmt:v=>v+' ms',extra:r=>r.hrv_status?' · '+r.hrv_status.toLowerCase():'',
+    cap:`Line = 7-night average · grey band = your normal (60-night mean ± 1 SD) · amber below 35, red at 30`});
+  html+=_rdyLine(last90,'rhr',{title:'Resting heart rate · last 90 nights (bpm) · lower is better',band:true,all:daily,fmt:v=>v+' bpm',
+    cap:`Line = 7-night average · grey band = your normal · amber at 58, red at 60`});
+  html+=_rdySleep(last90.slice(-28));
+
+  // ---- Where you are vs history
+  const runs=acts.filter(a=>_RUN_TYPES.includes(a.sport_type)&&a.avg_hr&&a.distance_m>=3000&&a.distance_m<=25000&&a.moving_time_s>0&&a.avg_hr>=120&&a.avg_hr<=158)
+    .map(a=>({...a,ef:(a.distance_m/a.moving_time_s*60)/a.avg_hr}));
+  const allRuns=acts.filter(a=>_RUN_TYPES.includes(a.sport_type)&&a.distance_m>0);
+  const range=p=> p.k==='now'? [_addDays(last.day,-6),last.day] : [p.a,p.b];
+  const per=_RDY_PERIODS.map(p=>{ const [a,b]=range(p);
+    const ds=daily.filter(r=>r.day>=a&&r.day<=b), rs=runs.filter(r=>r.local_date>=a&&r.local_date<=b);
+    const days=Math.round((new Date(b)-new Date(a))/86400000)+1;
+    const covered=allRuns.length&&allRuns[0].local_date<=a;
+    const km=covered? allRuns.filter(r=>r.local_date>=a&&r.local_date<=b).reduce((s,r)=>s+r.distance_m,0)/1000 : null;
+    const ef=_mean(rs.map(r=>r.ef));
+    return {l:p.l, hrv:_mean(ds.map(r=>r.hrv)), rhr:_mean(ds.map(r=>r.rhr)), sl:_mean(ds.map(r=>r.sleep_s)), sc:_mean(ds.map(r=>r.sleep_score)), km:km==null?null:km/days*7, ef, n:rs.length};
+  });
+  const cell=(v,f)=> v==null||isNaN(v)? '—' : f(v);
+  html+=`<div class="sec-ey" style="margin-top:16px">Where you are vs history</div>`+
+    `<div class="rchart" style="overflow-x:auto"><table class="rkey" style="width:100%;border-collapse:collapse"><thead><tr>`+
+    ['Period','HRV','Resting HR','Sleep','Run km/wk','Easy pace @145'].map((h,i)=>`<th style="text-align:${i?'right':'left'};font-family:var(--mono);font-size:.56rem;letter-spacing:.6px;text-transform:uppercase;color:var(--faint);font-weight:400;padding:4px 6px">${h}</th>`).join('')+`</tr></thead><tbody>`+
+    per.map((p,i)=>`<tr style="border-top:1px solid var(--line)${i===0?';color:var(--text);font-weight:600':''}"><td style="padding:6px">${esc(p.l)}</td>`+
+      [cell(p.hrv,v=>Math.round(v)+' ms'), cell(p.rhr,v=>Math.round(v)), cell(p.sl,v=>_hmDur(v)), cell(p.km,v=>v.toFixed(0)), cell(p.ef,v=>_mmss(_efPace(v))+(p.n?` <small style="color:var(--faint)">(${p.n})</small>`:''))]
+        .map(c=>`<td style="text-align:right;padding:6px;font-family:var(--mono)">${c}</td>`).join('')+`</tr>`).join('')+
+    `</tbody></table><div class="rnote">HRV starts 1 Aug (when the watch began recording it). Run km starts 20 Jun (Strava sync). Easy pace @145 = what your steady runs' speed per heartbeat works out to at 145 bpm; the number in brackets is how many runs it's based on.</div></div>`;
+  html+=_rdyEff(runs.filter(r=>r.local_date>='2026-07-01'));
+  html+=_rdyLt(lt);
+  if(snap.pred_m_s){
+    const first=snaps.find(s=>s.pred_m_s), chg=(k)=> first&&first.day!==snap.day&&first[k]&&snap[k]? (()=>{ const d=snap[k]-first[k]; return ` <small style="color:${d<0?'var(--ok)':'var(--warn)'}">${d<0?'▼':'▲'} ${_mmss(Math.abs(d))} since ${_pDate(first.day)}</small>`; })() : '';
+    html+=`<div class="sec-ey" style="margin-top:16px">Garmin race predictions · ${_pDate(snap.day)}</div><div class="rstats">`+
+      stat('5K',_mmss(snap.pred_5k_s),'',chg('pred_5k_s')||'31 Jan time trial checks it')+
+      stat('10K',_mmss(snap.pred_10k_s),'',chg('pred_10k_s'))+
+      stat('Half',_mmss(snap.pred_hm_s),'',chg('pred_hm_s')||'21 Mar half checks it')+
+      stat('Marathon',_mmss(snap.pred_m_s),'',chg('pred_m_s')||'NYC actual 4:46:25')+
+    `</div><div class="rnote">Garmin’s predictions lean optimistic for the marathon. They're tracked daily from 31 Dec, so the change since then will show here.</div>`;
+  }
+  box.innerHTML=html;
+}
+
 // ---- Fitness · Progress · Running (Strava) ---------------------------------
 // Headline tiles, weekly volume (columns), the weekly long run (line), and a
 // key-distances table. Weeks run Monday–Sunday, London calendar dates.
@@ -3341,7 +3627,7 @@ renderHealth();
 loadGut();
 
 // ---- expose handlers used by inline onclick / onkeydown ---------------------
-window.go=go; window.saveQuote=saveQuote; window.toggleDock=toggleDock; window.sendMsg=sendMsg; window.ackReminder=ackReminder; window.toggleHabit=toggleHabit; window.resolveGoal=resolveGoal; window.scanFortiorMail=scanFortiorMail; window.fitTab=fitTab; window.strSub=strSub; window.hlTab=hlTab; window.gutView=gutView; window.schedPhase=schedPhase; window.saveStrength=saveStrength; window.strVid=strVid; window.markEx=markEx; window.sessPick=sessPick; window.sessShift=sessShift; window.sessMore=sessMore; window.loadSessLog=loadSessLog; window.progHover=progHover; window.runBarHover=runBarHover; window.progAdd=progAdd; window.progDel=progDel; window.saveKneeCheck=saveKneeCheck; window.saveSymTest=saveSymTest; window.rgPrint=rgPrint; window.rgInit=rgInit; window.toggleWk=toggleWk; window.toggleLw=toggleLw;
+window.go=go; window.saveQuote=saveQuote; window.toggleDock=toggleDock; window.sendMsg=sendMsg; window.ackReminder=ackReminder; window.toggleHabit=toggleHabit; window.resolveGoal=resolveGoal; window.scanFortiorMail=scanFortiorMail; window.fitTab=fitTab; window.strSub=strSub; window.hlTab=hlTab; window.gutView=gutView; window.schedPhase=schedPhase; window.saveStrength=saveStrength; window.strVid=strVid; window.markEx=markEx; window.sessPick=sessPick; window.sessShift=sessShift; window.sessMore=sessMore; window.loadSessLog=loadSessLog; window.progHover=progHover; window.rdyHover=rdyHover; window.rdyBarHover=rdyBarHover; window.runBarHover=runBarHover; window.progAdd=progAdd; window.progDel=progDel; window.saveKneeCheck=saveKneeCheck; window.saveSymTest=saveSymTest; window.rgPrint=rgPrint; window.rgInit=rgInit; window.toggleWk=toggleWk; window.toggleLw=toggleLw;
 
 // ---- header: time-of-day greeting + live date/clock ------------------------
 function updateHeader(){

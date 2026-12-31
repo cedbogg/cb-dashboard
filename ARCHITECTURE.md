@@ -78,6 +78,7 @@ One self-contained file: HTML + CSS + an ES-module `<script>`. Key pieces:
 | **Fortior** | Funnel from the Rocket-Log **teaser column** (`rocket_targets`, active = Surfaced+Pursuing); In-dialogue / Stalled / New-targets; **Things to do** (`fortior_tasks` + Gmail extractor); sprint "month X of 6" computed from 1 Jul 2026 start. |
 | **Finance** | **Pension (Aegon)** tile + blended OCF + allocation table (`pension` table via `/api/pension-update`). Fortior Holdings (IBKR) + personal budget still **mock**. |
 | **Fitness** | Programmes from `training_programs` (live). Session logs still mock. |
+| **Fitness · Readiness** | Garmin via `/api/garmin` (secret `GARMIN_MCP_URL` → the athlete's Garmin MCP server): `garmin_daily` (nightly HRV, resting HR, sleep stages/score), `garmin_snapshot` (daily training status, load ratio, race predictions), `garmin_lt` (Garmin lactate-threshold estimates). Synced on tab open (owner session) and backfilled from 1 Jan 2026. Easy-run efficiency uses `strava_activities.avg_hr`. Readiness colour = the coach's green/amber/red rule (`_rdyNight`). |
 | **Health** | Three tabs. **Gut Health** — **live** from the `gut_*` tables (Biomesight), five sub-tabs: Gut Dashboard (scores, radar, butyrate pool, wins/concerns, timeline), Bacteria, Structure (phyla, F:B, LPS, functional markers), Protocol (supplements, foods, 6-month targets) and Supplement Schedule (phased daily dosing, opens on the current phase). **Blood test** and **Tests & consults** still **mock** (seed arrays in `index.html`). |
 
 ---

@@ -405,6 +405,71 @@ alter table strava_activities enable row level security;
 drop policy if exists owner_all on strava_activities;
 create policy owner_all on strava_activities for all using (owner_id = auth.uid()) with check (owner_id = auth.uid());
 
+-- ------------------------------------------------------------
+-- 16b. GARMIN  (synced by /api/garmin from the athlete's Garmin MCP
+--      server; Fitness → Readiness reads them).
+--      garmin_daily    : one row per night (sleep ends on `day`)
+--      garmin_lt       : Garmin's lactate-threshold estimates over time
+--      garmin_snapshot : one row per day of training status, load and
+--                        race predictions (history builds from 31 Dec 2026)
+-- ------------------------------------------------------------
+create table if not exists garmin_daily (
+  owner_id     uuid not null default auth.uid(),
+  day          date not null,
+  hrv          int,
+  hrv_status   text,
+  rhr          int,
+  sleep_s      int,
+  deep_s       int,
+  rem_s        int,
+  light_s      int,
+  awake_s      int,
+  sleep_score  int,
+  bb_change    int,
+  sleep_stress numeric,
+  updated_at   timestamptz not null default now(),
+  primary key (owner_id, day)
+);
+create table if not exists garmin_lt (
+  owner_id   uuid not null default auth.uid(),
+  day        date not null,
+  lthr       int,
+  pace_s     numeric,
+  updated_at timestamptz not null default now(),
+  primary key (owner_id, day)
+);
+create table if not exists garmin_snapshot (
+  owner_id        uuid not null default auth.uid(),
+  day             date not null,
+  training_status text,
+  acwr            numeric,
+  acute_load      int,
+  chronic_load    int,
+  load_balance    text,
+  lt_hr           int,
+  lt_pace_s       numeric,
+  pred_5k_s       int,
+  pred_10k_s      int,
+  pred_hm_s       int,
+  pred_m_s        int,
+  updated_at      timestamptz not null default now(),
+  primary key (owner_id, day)
+);
+do $$
+declare t text;
+begin
+  foreach t in array array['garmin_daily','garmin_lt','garmin_snapshot']
+  loop
+    execute format('alter table %I enable row level security;', t);
+    execute format('drop policy if exists owner_all on %I;', t);
+    execute format($f$create policy owner_all on %I
+      for all using (owner_id = auth.uid()) with check (owner_id = auth.uid());$f$, t);
+  end loop;
+end $$;
+-- Strava runs also carry heart rate, for easy-run efficiency (pace per beat).
+alter table strava_activities add column if not exists avg_hr numeric;
+alter table strava_activities add column if not exists max_hr numeric;
+
 -- ============================================================
 -- v1.1 migration — run this if schema v1 is already applied.
 -- training_programs was missing its Notion sync key.

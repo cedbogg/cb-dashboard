@@ -1,4 +1,4 @@
-// Strava → Supabase sync. Pulls activities (distance, moving time, sport type)
+// Strava → Supabase sync. Pulls activities (distance, moving time, sport type, HR)
 // into strava_activities; the Fitness screen reads them for per-day actual km
 // and per-week run/elliptical time. Runs on cron + can be triggered manually.
 //
@@ -59,7 +59,9 @@ export default async function handler(req, res) {
           sport_type: a.sport_type || a.type || null,
           distance_m: a.distance ?? null,
           moving_time_s: a.moving_time ?? null,
-          name: a.name || null
+          name: a.name || null,
+          avg_hr: a.average_heartrate ?? null,
+          max_hr: a.max_heartrate ?? null
         });
       }
       if (acts.length < 100) break;
